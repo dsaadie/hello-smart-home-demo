@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Hello Smart Home: the terminal dashboard, on a demo household</title>
+<style>html,body{margin:0;min-height:100%;background:#000}html{scrollbar-width:thin;scrollbar-color:#2c332d #050605}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#050605}::-webkit-scrollbar-thumb{background:#2c332d;border-radius:4px}term-board{display:block;min-height:100vh}</style>
+</head>
+<body>
+<script>
+// Some browsers refuse storage to an embedded page. The dashboard only uses it to remember small choices, so memory will do.
+(function () { try { localStorage.setItem("_t", "1"); localStorage.removeItem("_t") } catch (e) { var m = {}; try { Object.defineProperty(window, "localStorage", { configurable: true, value: { getItem: function (k) { return k in m ? m[k] : null }, setItem: function (k, v) { m[k] = String(v) }, removeItem: function (k) { delete m[k] }, clear: function () { m = {} } } }) } catch (x) {} } })()
+</script>
+<script type="module">
+import "./icons.js"
+import "./term-board.js"
+import { createHome } from "../sim.js"
+// the household is the same simulated one the 3D dashboard runs on; only the screen is different
+const house = await (await fetch("../config.json")).json(), cfg = await (await fetch("./config.json")).json()
+for (const f of ["alarm", "accent"]) await import("./term-board-" + f + ".js")
+const el = document.createElement("term-board")
+const home = createHome(house, (h) => { el.hass = h })
+el.setConfig({ type: "custom:term-board", ...cfg }); el.hass = home.hass; document.body.appendChild(el)
+home.start()
+window.demo = { el, home }
+</script>
+</body>
+</html>

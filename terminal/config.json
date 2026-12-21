@@ -1,0 +1,642 @@
+{
+ "alarm": "alarm_control_panel.alarmo",
+ "appliances": [
+  {
+   "done": "sensor.kitchen_dishwasher_completion_time",
+   "name": "dishwasher",
+   "state": "sensor.kitchen_dishwasher_machine_state"
+  },
+  {
+   "name": "cooktop",
+   "state": "sensor.kitchen_cooktop_operating_state",
+   "running": [
+    "run"
+   ],
+   "labels": {
+    "ready": "off",
+    "paused": "paused",
+    "run": "ON"
+   },
+   "parts": [
+    "sensor.kitchen_cooktop_burner_1_level",
+    "sensor.kitchen_cooktop_burner_2_level",
+    "sensor.kitchen_cooktop_burner_3_level",
+    "sensor.kitchen_cooktop_burner_4_level",
+    "sensor.kitchen_cooktop_burner_5_level"
+   ],
+   "parts_label": "zones on"
+  },
+  {
+   "name": "oven",
+   "state": "sensor.kitchen_oven_current_status",
+   "running": [
+    "preheating",
+    "cooking_in_progress",
+    "cleaning"
+   ],
+   "labels": {
+    "preheating": "PREHEATING",
+    "cooking_in_progress": "COOKING",
+    "cleaning": "CLEANING",
+    "done": "done",
+    "cooling": "cooling",
+    "initial": "off",
+    "cleaning_is_done": "off"
+   },
+   "detail": "sensor.kitchen_oven_temperature",
+   "offline": "off"
+  },
+  {
+   "decimals": 0,
+   "name": "fridge.temperature",
+   "value": "sensor.kitchen_fridge_temperature"
+  },
+  {
+   "decimals": 0,
+   "name": "fridge.freezer_temperature",
+   "value": "sensor.kitchen_fridge_freezer_temperature"
+  },
+  {
+   "decimals": 0,
+   "name": "fridge.filter_used",
+   "value": "sensor.kitchen_fridge_water_filter_usage"
+  },
+  {
+   "done": "sensor.laundry_dryer_completion_time",
+   "name": "dryer",
+   "progress": "sensor.laundry_dryer_progress",
+   "state": "sensor.laundry_dryer_machine_state"
+  },
+  {
+   "done": "sensor.laundry_washer_completion_time",
+   "name": "washer",
+   "progress": "sensor.laundry_washer_progress",
+   "state": "sensor.laundry_washer_machine_state"
+  }
+ ],
+ "attention": [
+  {
+   "entity": "binary_sensor.any_leak_detected",
+   "level": "red",
+   "name": "water leak detected"
+  },
+  {
+   "entity": "binary_sensor.any_window_open",
+   "name": "window open"
+  }
+ ],
+ "climate": {
+  "entity": "climate.aircon",
+  "name": "aircon",
+  "rooms": [
+   {
+    "entity": "sensor.bedroom_climate_temperature",
+    "humidity": "sensor.bedroom_climate_humidity",
+    "name": "bedroom"
+   },
+   {
+    "entity": "sensor.kitchen_climate_temperature",
+    "humidity": "sensor.kitchen_climate_humidity",
+    "name": "kitchen"
+   },
+   {
+    "entity": "sensor.office_echo_temperature",
+    "name": "office"
+   },
+   {
+    "entity": "sensor.living_room_echo_temperature",
+    "name": "living_room"
+   }
+  ],
+  "zones": [
+   {
+    "entity": "switch.aircon_bedroom_zone",
+    "name": "bedroom"
+   },
+   {
+    "entity": "switch.aircon_living_room_zone",
+    "name": "living_room"
+   },
+   {
+    "entity": "switch.aircon_dining_room_zone",
+    "name": "dining_room"
+   },
+   {
+    "entity": "switch.aircon_office_zone",
+    "name": "office"
+   }
+  ],
+  "extras": [
+   {
+    "entity": "switch.living_room_heater",
+    "name": "Heater",
+    "power": "sensor.living_room_heater_power"
+   }
+  ]
+ },
+ "host": "home",
+ "inside": "sensor.aircon_inside_temperature",
+ "media": [
+  {
+   "entity": "media_player.living_room_tv",
+   "name": "living_room.tv",
+   "power": true,
+   "channel_name": "sensor.living_room_tv_channel_name",
+   "channel": "sensor.living_room_tv_channel",
+   "now_row": true
+  },
+  {
+   "entity": "media_player.everywhere",
+   "name": "all_echos"
+  },
+  {
+   "entity": "media_player.living_room_echo",
+   "name": "living_room.echo"
+  },
+  {
+   "entity": "media_player.dining_room_echo",
+   "name": "dining_room.echo"
+  },
+  {
+   "entity": "media_player.kitchen_echo",
+   "name": "kitchen.echo"
+  },
+  {
+   "entity": "media_player.office_echo",
+   "name": "office.echo"
+  },
+  {
+   "entity": "media_player.bedroom_echo",
+   "name": "bedroom.echo"
+  }
+ ],
+ "people": [
+  {
+   "entity": "person.alex",
+   "name": "alex"
+  },
+  {
+   "entity": "person.sam",
+   "name": "sam"
+  }
+ ],
+ "quick": {
+  "knobs": [
+   {
+    "entity": "light.living_room_downlights",
+    "icon": "mdi:sofa-outline",
+    "name": "Living"
+   },
+   {
+    "entity": "light.kitchen_downlights",
+    "icon": "mdi:silverware-fork-knife",
+    "name": "Kitchen"
+   },
+   {
+    "entity": "light.dining_room_downlights",
+    "icon": "mdi:table-chair",
+    "name": "Dining"
+   },
+   {
+    "entity": "light.hallway_foyer_light",
+    "icon": "mdi:door-open",
+    "name": "Foyer"
+   },
+   {
+    "entity": "light.outside_front_and_back_lights",
+    "icon": "mdi:home-lightbulb-outline",
+    "name": "Front and Back"
+   },
+   {
+    "entity": "light.outside_back_floodlight_large",
+    "icon": "mdi:light-flood-down",
+    "name": "Back Flood"
+   }
+  ],
+  "groups": [
+   {
+    "label": "Indoor lights",
+    "exclude_rooms": [
+     "Outside"
+    ],
+    "on": {
+     "data": {
+      "entity_id": [
+       "light.kitchen_downlights",
+       "light.dining_room_downlights",
+       "light.living_room_downlights",
+       "light.hallway_foyer_light"
+      ]
+     },
+     "service": "light.turn_on"
+    }
+   },
+   {
+    "label": "Outdoor lights",
+    "rooms": [
+     "Outside"
+    ]
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "name": "Kitchen",
+   "lights": [
+    {
+     "entity": "light.kitchen_downlights",
+     "name": "downlights"
+    },
+    {
+     "entity": "light.kitchen_pendant",
+     "name": "pendant"
+    }
+   ]
+  },
+  {
+   "name": "Dining Room",
+   "lights": [
+    {
+     "entity": "light.dining_room_downlights",
+     "name": "downlights"
+    }
+   ]
+  },
+  {
+   "name": "Living Room",
+   "lights": [
+    {
+     "entity": "light.living_room_downlights",
+     "name": "downlights"
+    },
+    {
+     "entity": "light.living_room_lamp",
+     "name": "lamp"
+    },
+    {
+     "entity": "light.living_room_tv_light_strip",
+     "name": "tv_light_strip"
+    }
+   ]
+  },
+  {
+   "name": "Hallway",
+   "lights": [
+    {
+     "entity": "light.hallway_entry_light",
+     "name": "entry_light"
+    },
+    {
+     "entity": "light.hallway_foyer_light",
+     "name": "foyer_light"
+    }
+   ]
+  },
+  {
+   "name": "Bedroom",
+   "lights": [
+    {
+     "entity": "light.bedroom_downlights",
+     "name": "downlights"
+    },
+    {
+     "entity": "light.bedroom_wall_light",
+     "name": "wall_light"
+    }
+   ]
+  },
+  {
+   "name": "Office",
+   "lights": [
+    {
+     "entity": "light.office_downlights",
+     "name": "downlights"
+    },
+    {
+     "entity": "light.office_desk_light",
+     "name": "desk_light"
+    }
+   ]
+  },
+  {
+   "name": "Outside",
+   "lights": [
+    {
+     "entity": "light.outside_front_and_back_lights",
+     "name": "front_and_back_lights"
+    },
+    {
+     "entity": "light.outside_porch_wall_lights",
+     "name": "porch_wall_lights"
+    },
+    {
+     "entity": "light.outside_front_spotlight",
+     "name": "front_spotlight"
+    },
+    {
+     "entity": "light.outside_driveway_floodlight",
+     "name": "driveway_floodlight"
+    },
+    {
+     "entity": "light.outside_side_light",
+     "name": "side_light"
+    },
+    {
+     "entity": "light.outside_back_floodlight_large",
+     "name": "back_floodlight_large"
+    },
+    {
+     "entity": "light.outside_back_floodlight_small",
+     "name": "back_floodlight_small"
+    }
+   ]
+  }
+ ],
+ "security": {
+  "doors": [
+   {
+    "entity": "binary_sensor.living_room_door",
+    "name": "living_room"
+   },
+   {
+    "entity": "binary_sensor.bedroom_door",
+    "name": "bedroom",
+    "interior": true
+   },
+   {
+    "entity": "binary_sensor.office_door",
+    "name": "office",
+    "interior": true
+   },
+   {
+    "entity": "binary_sensor.bathroom_door",
+    "name": "bathroom",
+    "interior": true
+   }
+  ],
+  "motion": [
+   {
+    "entity": "binary_sensor.living_room_presence",
+    "name": "living_room"
+   },
+   {
+    "entity": "binary_sensor.kitchen_motion",
+    "name": "kitchen"
+   },
+   {
+    "entity": "binary_sensor.dining_room_motion",
+    "name": "dining_room"
+   },
+   {
+    "entity": "binary_sensor.office_motion",
+    "name": "office"
+   },
+   {
+    "entity": "binary_sensor.bedroom_motion",
+    "name": "bedroom"
+   }
+  ],
+  "water": [
+   {
+    "entity": "binary_sensor.laundry_leak",
+    "name": "laundry"
+   },
+   {
+    "entity": "binary_sensor.kitchen_fridge_leak",
+    "name": "kitchen_fridge"
+   }
+  ],
+  "windows": [
+   {
+    "entity": "binary_sensor.living_room_front_window",
+    "name": "living_room_front"
+   },
+   {
+    "entity": "binary_sensor.living_room_back_window_1",
+    "name": "living_room_back_1"
+   },
+   {
+    "entity": "binary_sensor.living_room_back_window_2",
+    "name": "living_room_back_2"
+   },
+   {
+    "entity": "binary_sensor.kitchen_window",
+    "name": "kitchen"
+   },
+   {
+    "entity": "binary_sensor.bedroom_window_1",
+    "name": "bedroom_1"
+   },
+   {
+    "entity": "binary_sensor.bedroom_window_2",
+    "name": "bedroom_2"
+   },
+   {
+    "entity": "binary_sensor.bathroom_window",
+    "name": "bathroom"
+   }
+  ]
+ },
+ "title": "home_os \u00b7 demo",
+ "user": "you",
+ "weather": "weather.forecast_home",
+ "todo": "todo.shopping_list",
+ "remote": {
+  "entity": "remote.living_room_tv_native",
+  "media": "media_player.living_room_tv",
+  "name": "tv"
+ },
+ "energy": {
+  "power": [
+   {
+    "entity": "sensor.laundry_washer_power",
+    "name": "washer"
+   },
+   {
+    "entity": "sensor.laundry_dryer_power",
+    "name": "dryer"
+   },
+   {
+    "entity": "sensor.kitchen_dishwasher_power",
+    "name": "dishwasher"
+   },
+   {
+    "entity": "sensor.kitchen_fridge_power",
+    "name": "fridge"
+   },
+   {
+    "entity": "sensor.living_room_heater_power",
+    "name": "Heater"
+   }
+  ],
+  "totals": [
+   {
+    "entity": "sensor.laundry_washer_energy",
+    "name": "washer"
+   },
+   {
+    "entity": "sensor.laundry_dryer_energy",
+    "name": "dryer"
+   },
+   {
+    "entity": "sensor.kitchen_dishwasher_energy",
+    "name": "dishwasher"
+   },
+   {
+    "entity": "sensor.kitchen_fridge_energy",
+    "name": "fridge"
+   },
+   {
+    "entity": "sensor.living_room_heater_energy_this_month",
+    "name": "Heater"
+   }
+  ]
+ },
+ "alarm_modes": [
+  {
+   "label": "away",
+   "service": "alarm_arm_away",
+   "state": "armed_away"
+  },
+  {
+   "label": "bed",
+   "service": "alarm_arm_night",
+   "state": "armed_night"
+  }
+ ],
+ "alarm_labels": {
+  "armed_night": "armed bed",
+  "armed_away": "armed away",
+  "pending": "tripped",
+  "arming": "arming"
+ },
+ "code_length": 4,
+ "music": {
+  "service": "Spotify",
+  "speakers": [
+   {
+    "entity": "media_player.living_room_echo",
+    "name": "living_room"
+   },
+   {
+    "entity": "media_player.dining_room_echo",
+    "name": "dining_room"
+   },
+   {
+    "entity": "media_player.kitchen_echo",
+    "name": "kitchen"
+   },
+   {
+    "entity": "media_player.office_echo",
+    "name": "office"
+   },
+   {
+    "entity": "media_player.bedroom_echo",
+    "name": "bedroom"
+   }
+  ],
+  "groups": [
+   {
+    "name": "everywhere",
+    "entity": "media_player.everywhere",
+    "members": [
+     "media_player.living_room_echo",
+     "media_player.dining_room_echo",
+     "media_player.kitchen_echo",
+     "media_player.office_echo",
+     "media_player.bedroom_echo"
+    ]
+   }
+  ]
+ },
+ "due": [
+  {
+   "name": "bins",
+   "last": "input_datetime.bins_taken_out",
+   "weekday": 0
+  },
+  {
+   "name": "fridge.filter",
+   "usage": "sensor.kitchen_fridge_water_filter_usage",
+   "reset": "button.kitchen_fridge_reset_water_filter",
+   "alert": "binary_sensor.kitchen_fridge_filter_status"
+  },
+  {
+   "name": "aircon.filter",
+   "last": "input_datetime.aircon_filter_cleaned",
+   "every": 90
+  },
+  {
+   "name": "washer.filter",
+   "last": "input_datetime.washer_filter_cleaned",
+   "every": 60
+  },
+  {
+   "name": "washer.drum_clean",
+   "last": "input_datetime.washer_drum_cleaned",
+   "every": 30
+  },
+  {
+   "name": "dryer.clean",
+   "last": "input_datetime.dryer_cleaned",
+   "every": 90
+  },
+  {
+   "name": "pool.service",
+   "last": "input_datetime.pool_serviced",
+   "every": 60
+  }
+ ],
+ "tabs": [
+  {
+   "key": "home",
+   "title": "home",
+   "icon": "~",
+   "panels": [
+    "lights",
+    "security",
+    "climate",
+    "weather",
+    "due"
+   ]
+  },
+  {
+   "key": "media",
+   "title": "media",
+   "icon": "\u266a",
+   "panels": [
+    "media",
+    "music",
+    "remote"
+   ]
+  },
+  {
+   "key": "house",
+   "title": "house",
+   "icon": "\u2302",
+   "panels": [
+    "openings",
+    "appliances",
+    "due",
+    "todo"
+   ]
+  },
+  {
+   "key": "energy",
+   "title": "energy",
+   "icon": "\u03df",
+   "panels": [
+    "power",
+    "etotal"
+   ]
+  },
+  {
+   "key": "logs",
+   "title": "logs",
+   "icon": "\u2261",
+   "panels": [
+    "logfull"
+   ]
+  }
+ ]
+}

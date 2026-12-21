@@ -89,6 +89,10 @@ export function createHome(cfg, push) {
     put("sun.sun", "above_horizon", {})
     put("weather.forecast_home", "sunny", { temperature: 24, humidity: 52, cloud_coverage: 20, wind_speed: 11, temperature_unit: "\u00b0C" })
     put("alarm_control_panel.alarmo", "disarmed", { code_format: "number", code_arm_required: false, friendly_name: "Alarm" })
+    // extras the terminal dashboard reads
+    for (const n of ["sensor.kitchen_dishwasher_power", "sensor.laundry_washer_power", "sensor.laundry_dryer_power"]) if (!S[n]) put(n, 0, { unit_of_measurement: "W", device_class: "power" })
+    for (const n of ["sensor.kitchen_dishwasher_completion_time", "sensor.laundry_washer_completion_time", "sensor.laundry_dryer_completion_time"]) if (!S[n]) put(n, "unknown", { device_class: "timestamp" })
+    if (!S["sensor.aircon_inside_temperature"]) put("sensor.aircon_inside_temperature", 23.4, { unit_of_measurement: "\u00b0C", device_class: "temperature" })
     put("climate.aircon", "cool", { temperature: 23, current_temperature: 24.5, hvac_action: "cooling", hvac_modes: ["off", "cool", "heat", "fan_only", "dry", "auto"], fan_modes: ["auto", "low", "medium", "high"], fan_mode: "low", min_temp: 16, max_temp: 30, supported_features: 9 })
     put("media_player.living_room_tv", "off", { friendly_name: "Living room TV", source: "Streaming", source_list: ["Streaming", "Live TV", "Console"], volume_level: 0.2 })
     const TODO = [{ uid: "a1", summary: "Milk", status: "needs_action" }, { uid: "a2", summary: "Coffee beans", status: "needs_action" }, { uid: "a3", summary: "Eggs", status: "completed" }]
@@ -141,7 +145,7 @@ export function createHome(cfg, push) {
         states: S, user: { id: "u_alex", name: "Alex", is_admin: true, is_owner: true }, language: "en", locale: { language: "en", time_format: "12" },
         config: { location_name: "Home", time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone, unit_system: { temperature: "\u00b0C", length: "km" }, version: "2026.12.3" },
         themes: { darkMode: true }, areas: {}, devices: {}, entities: {}, panels: {},
-        connection: { haVersion: "2026.12.3", subscribeEvents: () => Promise.resolve(() => {}), subscribeMessage: () => Promise.resolve(() => {}), addEventListener() {}, removeEventListener() {}, sendMessagePromise: () => Promise.resolve({}) },
+        connection: { haVersion: "2026.12.3", subscribeEvents: () => Promise.resolve(() => {}), subscribeMessage: (cb, m) => { try { const r = m && m.type === "weather/subscribe_forecast" ? { type: m.forecast_type || "daily", forecast: forecast() } : m && m.type === "todo/item/subscribe" ? { items: TODO } : null; if (r) setTimeout(() => cb(r), 0) } catch (e) {} return Promise.resolve(() => {}) }, addEventListener() {}, removeEventListener() {}, sendMessagePromise: () => Promise.resolve({}) },
         formatEntityState: (o) => o.state,
         callService(domain, service, data = {}, target) { try { serve(domain, service, data || {}, target) } catch (e) { console.warn("demo home:", e) } flush(); return Promise.resolve({}) },
         callApi: () => Promise.resolve({}),
@@ -222,15 +226,30 @@ export function createHome(cfg, push) {
         for (const e of log) if (e.entity_id === id && e.when * 1000 >= t0 && e.when * 1000 <= t1) out.push({ s: e.state, lu: e.when, a: cur ? cur.attributes : {} })
         return out.sort((a, b) => a.lu - b.lu)
     }
+    const forecast = () => [0, 1, 2, 3, 4].map((i) => ({ datetime: iso(Date.now() + i * 86400000), condition: ["sunny", "partlycloudy", "rainy", "sunny", "cloudy"][i], temperature: 27 - i, templow: 18 - (i % 2), precipitation_probability: [10, 20, 70, 10, 30][i] }))
+    /** a typed command: this household understands lights on and off, by room */
+    const say = (text) => {
+        const q = text.toLowerCase(), off = /\boff\b/.test(q), on = !off && /\b(on|up)\b/.test(q)
+        if (!on && !off) return "This demo household understands lights. Try: turn on the kitchen lights."
+        const ids = Object.keys(S).filter((id) => id.startsWith("light.") && (/\ball\b|everything|every light/.test(q) || q.includes(id.split(".")[1].split("_")[0])))
+        if (!ids.length) return "No lights found by that name. Try kitchen, living, dining, bedroom, office or hallway."
+        for (const id of ids) set(id, on ? "on" : "off", null, "you")
+        flush()
+        return "Turned " + (on ? "on " : "off ") + ids.length + " light" + (ids.length > 1 ? "s" : "") + "."
+    }
     function ws(m) {
         const t = m.type
         if (t === "history/history_during_period") { const t0 = new Date(m.start_time).getTime(), t1 = m.end_time ? new Date(m.end_time).getTime() : Date.now(), o = {}; for (const id of m.entity_ids || []) o[id] = past(id, t0 + shift, t1 + shift).map((x) => ({ ...x, lu: x.lu - shift / 1000 })); return o }
         if (t === "logbook/get_events") { const t0 = new Date(m.start_time).getTime(), t1 = m.end_time ? new Date(m.end_time).getTime() : Date.now(), ev = []; for (const id of m.entity_ids || []) for (const x of past(id, t0 + shift, t1 + shift)) if (isNaN(+x.s)) ev.push({ when: x.lu - shift / 1000, entity_id: id, name: nice(id), state: x.s, ...(id.startsWith("light.") && hash(id + x.lu) < 0.4 ? { context_user_id: hash("u" + x.lu) < 0.5 ? "u_alex" : "u_sam" } : {}) }); return ev.sort((a, b) => a.when - b.when).slice(-200) }
         if (t === "todo/item/list") return { items: TODO }
+        if (t === "lovelace/resources") return []
+        if (t === "recorder/statistic_during_period") return { change: Math.round((0.2 + hash(m.statistic_id || "") * 2.4) * 100) / 100 }
+        if (t === "frontend/get_user_data") return { value: null }
+        if (t === "conversation/process") return { conversation_id: "demo", response: { response_type: "action_done", speech: { plain: { speech: say(m.text || "") } } } }
         if (t === "config/entity_registry/list") return []
         if (t === "lovelace/config") return { views: [] }
         if (t === "supervisor/api") return m.endpoint === "/host/info" ? { disk_total: 28.5, disk_used: 9.7, disk_free: 18.8, boot_timestamp: (Date.now() - 12 * 86400000) * 1000 } : m.endpoint === "/addons" ? { addons: [] } : { cpu_percent: 6.2, memory_percent: 31.4 }
-        if (t === "call_service") return { response: { "weather.forecast_home": { forecast: [0, 1, 2, 3, 4].map((i) => ({ datetime: iso(Date.now() + i * 86400000), condition: ["sunny", "partlycloudy", "rainy", "sunny", "cloudy"][i], temperature: 27 - i, templow: 18 - (i % 2), precipitation_probability: [10, 20, 70, 10, 30][i] })) } } }
+        if (t === "call_service") return { response: { "weather.forecast_home": { forecast: forecast() } } }
         if (t === "recorder/statistics_during_period") { const o = {}; for (const id of m.statistic_ids || []) o[id] = [{ change: Math.round((0.2 + hash(id) * 2.4) * 100) / 100 }]; return o }
         return {}
     }
@@ -273,7 +292,25 @@ export function createHome(cfg, push) {
         }
         flush()
     }
-    const flush = () => { if (dirty) { dirty = false; push({ ...hass, states: S }) } }
+    // ---- one household across several dashboards: inside the website's showcase this page reports its lights, alarm and
+    // thermostat to the page around it, and takes the same from the other dashboards shown there. Nothing else leaves the page.
+    const framed = (() => { try { return window.parent !== window } catch (e) { return true } })()
+    let told = ""
+    const picture = () => {
+        const al = S["alarm_control_panel.alarmo"], ac = S["climate.aircon"], o = { l: {}, a: al ? al.state : "", t: ac ? ac.attributes.temperature : null }
+        for (const id in S) if (id.startsWith("light.")) o.l[id.slice(6)] = [S[id].state === "on" ? 1 : 0, Math.round((S[id].attributes.brightness == null ? 255 : S[id].attributes.brightness) / 2.55)]
+        return o
+    }
+    const tell = () => { if (!framed) return; const p = JSON.stringify(picture()); if (p !== told) { told = p; try { window.parent.postMessage({ hsh: "home", state: JSON.parse(p) }, "*") } catch (e) {} } }
+    if (framed) window.addEventListener("message", (e) => {
+        const d = e.data; if (!d || d.hsh !== "set" || !d.state || e.source !== window.parent) return
+        const cur = picture(), st = d.state
+        for (const k in st.l || {}) { const id = "light." + k, c = cur.l[k], n = st.l[k]; if (S[id] && c && (c[0] !== n[0] || (n[0] && Math.abs(c[1] - n[1]) > 1))) set(id, n[0] ? "on" : "off", { brightness: Math.round(n[1] * 2.55) }, "you") }
+        if (st.a && st.a !== cur.a && S["alarm_control_panel.alarmo"]) set("alarm_control_panel.alarmo", st.a, null, "you")
+        if (st.t != null && st.t !== cur.t && S["climate.aircon"]) set("climate.aircon", S["climate.aircon"].state, { temperature: st.t }, "you")
+        told = JSON.stringify(picture()); flush()
+    })
+    const flush = () => { if (dirty) { dirty = false; push({ ...hass, states: S }) } tell() }
     // start the day where an ordinary one would be at this hour
     { const t = now(); for (const id in S) { const s = sched(id, t); if (s != null) { S[id].state = s; S[id].last_changed = iso(Date.now() - (5 + hash(id) * 50) * 60000) } }
       const h = hourOf(t); if (anyone(t) && !asleep(h) && h > 6.5 && h < 9) { S["media_player.kitchen_echo"] && (S["media_player.kitchen_echo"] = { ...S["media_player.kitchen_echo"], state: "playing", attributes: { ...S["media_player.kitchen_echo"].attributes, media_title: "Morning radio", media_artist: "Radio" } }) } }
