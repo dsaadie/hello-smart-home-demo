@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#131416">
+<title>Hello Smart Home: the Slate dashboard, on a demo household</title>
+<style>html,body{margin:0;background:#131416;color-scheme:dark}</style>
+</head>
+<body>
+<script>
+// Some browsers refuse storage to an embedded page. The dashboard only uses it to remember small choices.
+(function () { try { localStorage.setItem("_t", "1"); localStorage.removeItem("_t") } catch (e) { var m = {}; Object.defineProperty(window, "localStorage", { value: { getItem: function (k) { return k in m ? m[k] : null }, setItem: function (k, v) { m[k] = String(v) }, removeItem: function (k) { delete m[k] } } }) } })()
+</script>
+<script src="slate.js"></script>
+</body>
+</html>
