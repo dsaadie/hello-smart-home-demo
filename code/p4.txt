@@ -1,0 +1,107 @@
+.style.display=d[0].isIntersecting?"":"none")}).observe(h);let oe=d=>e("#load").style.setProperty("--p",d),te=j&&!B();te&&U(),oe(.2);let we=(document.fonts?.ready||Promise.resolve()).then(()=>oe(.45));Promise.race([Promise.all([we,ee.ready.then(()=>oe(.7)).catch(()=>{}),te?Y:0,a(600)]),a(7500)]).then(async()=>{oe(1),await a(o?0:280),ue.reveal(),ee.enter()});let Me=e("#house"),ge=e("#show"),b=e("#capsay"),L=e("#capdots"),S=e(".tell"),P=t(".shelf button"),q=(()=>{try{let d=document.createElement("canvas");return!!(d.getContext("webgl2")||d.getContext("webgl"))}catch{return!1}})(),I=!1,z=null,O=!1,re=d=>{try{ge.contentWindow.postMessage({hsh:"show",...d},"*")}catch{}},G=d=>{z=d,I&&re({st:d})};if(addEventListener("message",d=>{d.source!==ge.contentWindow||!d.data||d.data.hsh!=="show"||!d.data.ready||(I=!0,Me.classList.add("up"),z&&re({st:z}),re({rest:!O}))}),q){let d=()=>new IntersectionObserver((N,Q)=>{N[0].isIntersecting&&(ge.src=ge.dataset.src,Q.disconnect())},{rootMargin:"80% 0px"}).observe(Me),A=ue.root;if(A.classList.contains("in"))d();else{let N=new MutationObserver(()=>{A.classList.contains("in")&&(N.disconnect(),setTimeout(d,1400))});N.observe(A,{attributes:!0,attributeFilter:["class"]})}}else Me.classList.add("flat"),ge.hidden=!0;let De=0,Le=0,Qe=0,Ve=d=>{let A=Ce[De];Le=(d+A.steps.length)%A.steps.length,b.textContent=A.steps[Le][0],[...L.children].forEach((N,Q)=>N.setAttribute("aria-current",Q===Le)),G(A.steps[Le][1])},qe=()=>{clearInterval(Qe),O&&!o&&Ce[De].steps.length>1&&(Qe=setInterval(()=>Ve(Le+1),4600))},nt=d=>{let A=Ce[d];De=d,e("#tier").textContent=ot[A.tier],S.querySelector("h3").textContent=A.head,S.querySelector(".tell-text").textContent=A.text,S.querySelector(".tell-list").innerHTML=A.list.map(N=>`<li>${N}</li>`).join(""),S.querySelector(".tell-note").textContent=A.note||"",L.innerHTML=A.steps.length>1?A.steps.map((N,Q)=>`<button type="button" aria-label="Show: ${N[0].replace(/"/g,"")}"></button>`).join(""):"",[...L.children].forEach((N,Q)=>N.addEventListener("click",()=>{Ve(Q),qe()})),P.forEach((N,Q)=>N.setAttribute("aria-pressed",d===Q)),e(".count").textContent=`${d+1} of ${Ce.length}`,Ve(0),qe()};new IntersectionObserver(d=>{O=d[0].isIntersecting,I&&re({rest:!O}),qe()},{threshold:.12}).observe(Me);let Tt=e("#shelf3d"),at=Ce.length,Ct=t(".grp").map((d,A)=>{d.textContent=ot[A];let N=Ce.map((Q,Ie)=>Q.tier===A?Ie:-1).filter(Q=>Q>=0);return{el:d,from:N[0],to:N[N.length-1]}}),rt=i(()=>kt(Tt,P,nt,Ct),()=>{let d=0,A=N=>{d=(N+at)%at,nt(d)};return e(".shelfwrap").classList.add("flat"),P.forEach((N,Q)=>N.onclick=()=>A(Q)),A(0),{next:()=>A(d+1),prev:()=>A(d-1)}});t(".arrows button").forEach((d,A)=>d.addEventListener("click",A?rt.next:rt.prev));let it=e("#tab2"),st=i(()=>Xe(it,{src:r("ember"),share:.74,sharePhone:.8,tall:.62,lift:.03,liftPhone:.03,yaw:.26,roll:.05,dust:140}),()=>n(it,"ember")),lt="https://dsaadie.github.io/hello-smart-home-demo/";t(".pick input").forEach(d=>d.addEventListener("change",()=>{let A=d.parentElement.querySelector("b").textContent;st.front(),st.show(r(d.value)),e("#try").textContent=`Try ${A} live`,e("#try").href=d.value==="home"?lt:lt+d.value+"/"}))}var xt=ve(()=>{Nt();jt();Lt();Be()});Be();function bo(e,t){return Object.assign(ue,t),ue.root=e,(async()=>{let o=await Promise.resolve().then(()=>(Dt(),bt));if(o.page(),o.auto(),!globalThis.__OB_THREE)try{globalThis.__OB_THREE=await import(ue.three)}catch(r){console.warn("3D library did not load:",r&&r.message)}(await Promise.resolve().then(()=>(xt(),St))).run()})()}const mount = bo;
+
+return mount
+})()
+
+const onCanvas = () => { try { return Framer.RenderTarget.current() === Framer.RenderTarget.canvas } catch (e) { return false } }
+// counts a tap on a button in Framer's own visitor numbers, where the plan and the page allow it
+function useTap() { let t = null; try { t = Framer.useTracking ? Framer.useTracking() : null } catch (e) {} return (id) => { try { if (t) t(id) } catch (e) {} try { (window.__obTaps = window.__obTaps || []).push(id) } catch (e) {} } }
+
+// Where the visitor came from: a campaign tag on the link, or the site that sent them. Kept for the visit.
+export function noteSource() {
+    const W = window, KEY = "hsh-source"
+    if (W.__hssrc) return W.__hssrc
+    try { const s = sessionStorage.getItem(KEY); if (s) return (W.__hssrc = s) } catch (e) {}
+    const clean = (t) => (t || "").replace(/[^\w .\-]/g, "").trim().slice(0, 40)
+    const word = (t) => { const k = t.toLowerCase(); return /^ig$|instagram/.test(k) ? "Instagram" : /^fb$|facebook/.test(k) ? "Facebook" : /tiktok/.test(k) ? "TikTok" : /^google$|(^|\.)google\./.test(k) ? "Google" : t.replace(/^www\./, "") }
+    let out = ""
+    try {
+        const q = new URLSearchParams(location.search), src = clean(q.get("utm_source")), camp = clean(q.get("utm_campaign"))
+        if (src) out = word(src) + (camp ? ", " + camp : "")
+        else if (document.referrer) { const h = new URL(document.referrer).hostname; if (h && h !== location.hostname) out = word(h) }
+    } catch (e) {}
+    W.__hssrc = out || "direct or unknown"
+    try { sessionStorage.setItem(KEY, W.__hssrc) } catch (e) {}
+    return W.__hssrc
+}
+
+// The booking form is a Framer form. Two fields in it are hidden and filled here: what the visitor picked, and where they came from.
+const picked = { pack: "", mine: [] }
+const setField = (form, name, value) => {
+    let h = form.querySelector('input[name="' + name + '"]')
+    if (!h) { h = document.createElement("input"); h.type = "hidden"; h.name = name; form.appendChild(h) }
+    if (h.value === value) return
+    const d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")
+    if (d && d.set) d.set.call(h, value); else h.value = value
+    h.dispatchEvent(new Event("input", { bubbles: true })); h.dispatchEvent(new Event("change", { bubbles: true }))
+}
+export function syncForm() {
+    const form = document.querySelector("#book form")
+    if (!form) return
+    const parts = []
+    if (picked.pack) parts.push(picked.pack + " package")
+    if (picked.mine.length) parts.push(picked.mine.join(", "))
+    setField(form, "Wishlist", parts.join(". "))
+    setField(form, "Source", noteSource())
+}
+
+function Part(props) { return <div className={"ob " + (props.kind || "ob-part")} style={{ width: "100%", ...(props.style || {}) }} dangerouslySetInnerHTML={{ __html: props.html }} /> }
+
+/**
+ * The whole home page above the booking section: loading screen, top bar, first screen, features, ideas, looks, packages, questions.
+ * @framerSupportedLayoutWidth any-prefer-fixed
+ * @framerSupportedLayoutHeight auto
+ */
+export function OrbitHome(props) {
+    const ref = useRef(null), tap = useTap()
+    useEffect(() => {
+        const root = ref.current
+        if (!root) return
+        if (onCanvas()) { root.classList.add("in"); return }
+        const click = (e) => { const a = e.target && e.target.closest ? e.target.closest("[data-tap]") : null; if (a) tap(a.getAttribute("data-tap")) }
+        document.addEventListener("click", click, true)
+        const year = String(new Date().getFullYear()); document.querySelectorAll(".ob .year").forEach((e) => (e.textContent = year))
+        const timers = [setTimeout(syncForm, 400), setTimeout(syncForm, 2500)]
+        if (!root.__ob) {
+            root.__ob = 1
+            root.classList.add("js"); document.documentElement.classList.add("ob-wait")
+            mount(root, { img: IMG, three: THREE_URL, onMine: (m) => { picked.mine = m.slice(); syncForm() }, onPack: (p) => { picked.pack = p; syncForm() } })
+                .catch((e) => { console.warn("The page's scripts stopped:", e); root.classList.add("in"); document.documentElement.classList.remove("ob-wait") })
+        }
+        return () => { document.removeEventListener("click", click, true); timers.forEach(clearTimeout); document.documentElement.classList.remove("ob-wait") }
+    }, [])
+    return (
+        <div ref={ref} className="ob ob-home" style={{ width: "100%", ...(props && props.style) }}>
+            <style dangerouslySetInnerHTML={{ __html: CSS }} />
+            <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: HOME }} />
+        </div>
+    )
+}
+
+/**
+ * Booking section, left side: the heading and the four steps.
+ * @framerSupportedLayoutWidth any-prefer-fixed
+ * @framerSupportedLayoutHeight auto
+ */
+export function OrbitBookSteps(props) { return <Part html={STEPS} style={props.style} /> }
+
+/**
+ * Booking card, above the form: what the visitor picked, the heading and the "Pick a time" button.
+ * @framerSupportedLayoutWidth any-prefer-fixed
+ * @framerSupportedLayoutHeight auto
+ */
+export function OrbitBookTop(props) { return <Part html={'<div class="bookcard">' + TOP + "</div>"} style={props.style} /> }
+
+/**
+ * Booking card, under the form: phone and WhatsApp.
+ * @framerSupportedLayoutWidth any-prefer-fixed
+ * @framerSupportedLayoutHeight auto
+ */
+export function OrbitBookFoot(props) { return <Part html={FOOT} style={props.style} /> }
+
+/**
+ * Foot of the page.
+ * @framerSupportedLayoutWidth any-prefer-fixed
+ * @framerSupportedLayoutHeight auto
+ */
+export function OrbitFooter(props) { return <Part html={END} kind="ob-foot" style={props.style} /> }
