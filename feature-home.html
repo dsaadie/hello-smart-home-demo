@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Hello Smart Home: the 3D home, showing one feature at a time</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<meta name="color-scheme" content="dark">
+<style>:root{color-scheme:dark}html,body{margin:0;height:100%;background:transparent;overflow:hidden}house-3d{display:block;height:100%;min-height:0}</style>
+</head>
+<body>
+<script>(function () { try { localStorage.setItem("_t", "1"); localStorage.removeItem("_t") } catch (e) { var m = {}; try { Object.defineProperty(window, "localStorage", { configurable: true, value: { getItem: function (k) { return k in m ? m[k] : null }, setItem: function (k, v) { m[k] = String(v) }, removeItem: function (k) { delete m[k] }, clear: function () { m = {} } } }) } catch (x) {} } })();</script>
+<script type="module">
+import "./house-3d.js"
+import { createHome } from "./sim.js"
+const cfg = await (await fetch("./config.json")).json()
+// the detailed model is a 4 MB download, so a device that asks to save data gets the simple one. ?lite=1 forces it, for testing
+const q = new URLSearchParams(location.search)
+const lite = q.has("lite") || !!(navigator.connection && navigator.connection.saveData)
+if (lite) delete cfg.detail
+// the same add-ons, in the same order, as the dashboard they were copied from
+for (const f of ["fx", "hub", "plus", "bake", "live", "flow"]) await import("./house-3d-" + f + ".js")
+const el = document.createElement("house-3d")
+const home = createHome(cfg, () => {})
+el.setConfig(cfg); el.hass = home.hass; document.body.appendChild(el)
+// wait for the house and its detailed model, then hand over to the feature show. The page shows a still picture until then, so
+// there is no hurry. If the detailed one can't be had it is switched off for good: arriving halfway through would leave the
+// lights and the people of the show set up for the wrong model
+const t0 = Date.now()
+const wait = setInterval(async () => {
+  if (!el._ready || !el._lv) return
+  const bk = el._bk
+  if (!lite && !(bk && (bk.shown || bk.off)) && Date.now() - t0 < 45000) return
+  clearInterval(wait)
+  if (bk && !bk.shown) bk.off = 1
+  const { start } = await import("./feature-home.js")
+  start(el, home)
+}, 120)
+</script>
+</body>
+</html>
