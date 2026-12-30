@@ -3,39 +3,39 @@
 export function makeWords({ T, X, Z, root, card, to, still, clamp, narrow, now }) {
   const css = document.createElement("style")
   css.textContent = `
-.fh{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;font-family:Geist,system-ui,sans-serif;color:#fcf8f2;font-size:13px;--hot:#ff640a}
-.fh-t{position:absolute;left:0;top:0;opacity:0;transition:opacity .3s}.fh-t.on{opacity:1}
+.fh{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;font-family:Geist,system-ui,sans-serif;color:#fcf8f2;font-size:16px;letter-spacing:-.008em;--hot:#ff640a}
+.fh-t{position:absolute;left:0;top:0;opacity:0;transition:opacity .3s}.fh-t.on{opacity:1}.fh-t.on.under{opacity:0;transition-duration:.15s}
 .fh-t>i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(16,13,11,.55),0 0 0 4.5px var(--c)}
 .fh-t.on>i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--c);animation:fhp 1.1s cubic-bezier(.2,.7,.3,1) 2 both}
 @keyframes fhp{from{transform:scale(.6);opacity:.95}to{transform:scale(3.4);opacity:0}}
 .fh-t>s{position:absolute;left:0;top:0;height:1.5px;background:linear-gradient(90deg,var(--c),rgba(252,248,242,.55));transform-origin:0 50%}
-.fh-t>div{position:absolute;left:0;top:0;white-space:nowrap;padding:7px 12px 7px 11px;border-radius:12px;background:rgba(20,16,13,.88);border:1px solid rgba(252,248,242,.17);box-shadow:0 8px 24px rgba(0,0,0,.38);line-height:1.2;transform-origin:50% 100%}
+.fh-t>div{position:absolute;left:0;top:0;white-space:nowrap;padding:8px 14px 8px 13px;border-radius:14px;background:rgba(20,16,13,.9);border:1px solid rgba(252,248,242,.17);box-shadow:0 8px 24px rgba(0,0,0,.38);line-height:1.2;transform-origin:50% 100%}
 .fh-t.on>div{animation:fhi .42s cubic-bezier(.2,1.5,.4,1) both}@keyframes fhi{from{scale:.72;opacity:0}to{scale:1;opacity:1}}
-.fh-t b{font-weight:500}.fh-t em{font-style:normal;color:rgba(252,248,242,.66);margin-left:6px}.fh-t u{text-decoration:none;font-variant-numeric:tabular-nums}
-.fh-t.big>div{padding:7px 14px 8px;text-align:left}.fh-t.big b{display:block;font-size:26px;letter-spacing:-.03em;line-height:1.05}.fh-t.big em{display:block;margin:2px 0 0;font-size:12px}
+.fh-t b{font-weight:500}.fh-t em{font-style:normal;color:rgba(252,248,242,.76);margin-left:7px}.fh-t u{text-decoration:none;font-variant-numeric:tabular-nums}
+.fh-t.big>div{padding:8px 16px 9px;text-align:left}.fh-t.big b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.05}.fh-t.big em{display:block;margin:2px 0 0;font-size:15px}
 .fh-t.bare>i,.fh-t.bare>s{display:none}
-.fh-t svg.rg{width:30px;height:30px;margin:-3px 9px -3px -4px;vertical-align:middle}.fh-t svg.ic{width:15px;height:15px;margin:-2px 7px -2px -1px;vertical-align:middle}
-.fh-t .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-right:8px}.fh-t .eq q{width:3px;height:100%;border-radius:2px;background:var(--c);transform-origin:50% 100%;animation:fhe .9s ease-in-out infinite alternate}.fh-t .eq q:nth-child(2){animation-duration:.62s}.fh-t .eq q:nth-child(3){animation-duration:.76s;animation-delay:-.3s}
+.fh-t svg.rg{width:34px;height:34px;margin:-3px 10px -3px -4px;vertical-align:middle}.fh-t svg.ic{width:19px;height:19px;margin:-3px 8px -2px -1px;vertical-align:middle}
+.fh-t .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-right:9px}.fh-t .eq q{width:3px;height:100%;border-radius:2px;background:var(--c);transform-origin:50% 100%;animation:fhe .9s ease-in-out infinite alternate}.fh-t .eq q:nth-child(2){animation-duration:.62s}.fh-t .eq q:nth-child(3){animation-duration:.76s;animation-delay:-.3s}
 .fh-t .eq q::before,.fh-t .eq q::after{content:none}
 @keyframes fhe{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
-.fh-time{position:absolute;left:var(--l,3%);top:4%;display:flex;align-items:center;gap:10px;padding:8px 15px 8px 13px;border-radius:14px;background:rgba(20,16,13,.72);border:1px solid rgba(252,248,242,.12);opacity:0;transition:opacity .3s;font-size:18px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fh-time{position:absolute;left:var(--l,3%);top:4%;display:flex;align-items:center;gap:10px;padding:8px 15px 8px 13px;border-radius:14px;background:rgba(20,16,13,.72);border:1px solid rgba(252,248,242,.12);opacity:0;transition:opacity .3s;font-size:19px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .fh-time.on{opacity:1}.fh-time svg{width:42px;height:24px;overflow:visible}
-.fh-note{position:absolute;right:3%;top:4%;width:min(320px,62%);box-sizing:border-box;padding:11px 14px 12px 12px;border-radius:20px;background:rgba(252,248,242,.97);color:#1b1511;box-shadow:0 18px 50px rgba(0,0,0,.5);display:grid;grid-template-columns:36px 1fr;column-gap:11px;align-items:center;opacity:0;translate:0 -26px;scale:.95;transition:opacity .3s,translate .5s cubic-bezier(.2,1.35,.4,1),scale .5s cubic-bezier(.2,1.35,.4,1)}
+.fh-note{position:absolute;right:3%;top:4%;width:min(360px,62%);box-sizing:border-box;padding:11px 14px 12px 12px;border-radius:20px;background:rgba(252,248,242,.97);color:#1b1511;box-shadow:0 18px 50px rgba(0,0,0,.5);display:grid;grid-template-columns:42px 1fr;column-gap:12px;align-items:center;opacity:0;translate:0 -26px;scale:.95;transition:opacity .3s,translate .5s cubic-bezier(.2,1.35,.4,1),scale .5s cubic-bezier(.2,1.35,.4,1)}
 .fh-note.on{opacity:1;translate:0 0;scale:1}
-.fh-note>i{width:36px;height:36px;border-radius:10px;background:var(--hot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11.5L12 5l8 6.5M6.5 10v9h11v-9'/%3E%3C/svg%3E") center/21px no-repeat}
-.fh-note p{margin:0;min-width:0}.fh-note small{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#8a7d72;line-height:1.3}.fh-note b{display:block;font-weight:500;font-size:14.5px;line-height:1.25}
+.fh-note>i{width:42px;height:42px;border-radius:12px;background:var(--hot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11.5L12 5l8 6.5M6.5 10v9h11v-9'/%3E%3C/svg%3E") center/24px no-repeat}
+.fh-note p{margin:0;min-width:0}.fh-note small{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:#6b5f55;line-height:1.3}.fh-note b{display:block;font-weight:500;font-size:17px;line-height:1.25}
 .fh-note canvas{display:none;position:static!important;inset:auto;grid-column:1/-1;width:100%!important;height:auto!important;aspect-ratio:16/9;margin-top:10px;border-radius:12px;background:#1a2233;opacity:1!important}.fh-note.pic canvas{display:block}
 .fh-say{position:absolute;left:0;top:0;opacity:0;transition:opacity .25s}.fh-say.on{opacity:1}
-.fh-say div{position:absolute;left:0;bottom:0;width:max-content;max-width:300px;padding:9px 15px;border-radius:18px 18px 18px 5px;background:#fcf8f2;color:#1b1511;font-weight:500;font-size:16px;line-height:1.25;box-shadow:0 12px 34px rgba(0,0,0,.45)}
-.fh-say.left div{left:auto;right:0;border-radius:18px 18px 5px 18px}.fh-say div::before{content:attr(data-all);visibility:hidden}.fh-say div span{position:absolute;left:15px;right:12px;top:9px}
+.fh-say div{position:absolute;left:0;bottom:0;width:max-content;max-width:340px;padding:10px 17px;border-radius:20px 20px 20px 6px;background:#fcf8f2;color:#1b1511;font-weight:500;font-size:19px;line-height:1.25;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.fh-say.left div{left:auto;right:0;border-radius:20px 20px 6px 20px}.fh-say div::before{content:attr(data-all);visibility:hidden}.fh-say div span{position:absolute;left:17px;right:14px;top:10px}
 .fh-meter{position:absolute;left:var(--l,3%);bottom:calc(var(--b,16%) + 4px);width:min(300px,46%);opacity:0;translate:0 10px;transition:opacity .35s,translate .35s}.fh-meter.on{opacity:1;translate:0 0}
-.fh-meter b{display:block;font-size:34px;font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}.fh-meter b small{font-size:15px;letter-spacing:0;color:rgba(252,248,242,.7);margin-left:5px;font-weight:400}
+.fh-meter b{display:block;font-size:38px;font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}.fh-meter b small{font-size:17px;letter-spacing:0;color:rgba(252,248,242,.78);margin-left:5px;font-weight:400}
 .fh-meter div{display:flex;gap:2px;height:8px;margin-top:9px}.fh-meter div i{height:100%;border-radius:4px;background:var(--c);min-width:0}
-@media (max-width:620px){.fh{font-size:11.5px}.fh-t>div{padding:5px 9px;border-radius:10px}.fh-t.big b{font-size:20px}.fh-t.big>div{padding:5px 11px 6px}.fh-t.big em{font-size:11px}.fh-t>i{left:-4px;top:-4px;width:8px;height:8px;box-shadow:0 0 0 2px rgba(16,13,11,.55),0 0 0 3.5px var(--c)}
-.fh-t svg.rg{width:24px;height:24px}.fh-time{font-size:13.5px;gap:7px;top:3%;padding:5px 10px 5px 9px;border-radius:11px}.fh-time svg{width:30px;height:18px}
-.fh-note{top:3%;padding:8px 11px 8px 9px;border-radius:16px;grid-template-columns:30px 1fr;column-gap:9px;width:min(250px,63%)}.fh-note>i{width:30px;height:30px;border-radius:9px;background-size:18px}.fh-note b{font-size:13px}.fh-note small{font-size:10.5px}
-.fh-note.pic{width:min(190px,48%)}.fh-note.pic canvas{margin-top:7px;border-radius:9px}
-.fh-say div{font-size:14px;padding:7px 12px;max-width:210px}.fh-say div span{left:12px;top:7px}.fh-meter b{font-size:25px}.fh-meter b small{font-size:12.5px}.fh-meter div{height:6px;margin-top:6px}}
+@media (max-width:620px){.fh{font-size:15px}.fh-t>div{padding:6px 11px 6px 10px;border-radius:12px}.fh-t.big b{font-size:23px}.fh-t.big>div{padding:6px 13px 7px}.fh-t>i{left:-4px;top:-4px;width:8px;height:8px;box-shadow:0 0 0 2px rgba(16,13,11,.55),0 0 0 3.5px var(--c)}
+.fh-t svg.rg{width:26px;height:26px;margin:-3px 8px -3px -3px}.fh-t svg.ic{width:17px;height:17px;margin-right:6px}.fh-time{font-size:15px;gap:7px;top:3%;padding:6px 11px 6px 9px;border-radius:12px}.fh-time svg{width:29px;height:17px}
+.fh-note{top:3%;padding:9px 13px 10px 10px;border-radius:18px;grid-template-columns:34px 1fr;column-gap:10px;width:min(250px,61%)}.fh-note>i{width:34px;height:34px;border-radius:10px;background-size:20px}.fh-note b{font-size:16px;line-height:1.2}
+.fh-note.pic{width:min(210px,54%)}.fh-note.pic small span:last-child{display:none}.fh-note.pic canvas{margin-top:8px;border-radius:10px}
+.fh-say div{font-size:17px;padding:8px 14px;max-width:236px}.fh-say div span{left:14px;top:8px}.fh-meter b{font-size:29px}.fh-meter b small{font-size:15px}.fh-meter div{height:7px;margin-top:7px}}
 @media (prefers-reduced-motion:reduce){.fh *,.fh *::after{animation:none!important;transition:none!important}}`
   root.appendChild(css)
   const el = document.createElement("div"); el.className = "fh"; root.appendChild(el)
@@ -56,7 +56,7 @@ export function makeWords({ T, X, Z, root, card, to, still, clamp, narrow, now }
     const num = q.num ? `${q.lead ? esc(q.lead) + " " : ""}<u>${q.num[0]}</u>${q.unit || ""}` : ""
     t.box.innerHTML = (q.ring != null ? '<svg class="rg" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="rgba(252,248,242,.2)" stroke-width="4"/><circle class="v" cx="15" cy="15" r="12" fill="none" stroke="var(--c)" stroke-width="4" stroke-linecap="round" stroke-dasharray="75.4" stroke-dashoffset="75.4" transform="rotate(-90 15 15)"/></svg>' : "") + (q.eq ? '<span class="eq"><q></q><q></q><q></q></span>' : "") + icon(q.icon) + `<b>${num}${num && q.text ? " " : ""}${q.text ? esc(q.text) : ""}</b>${q.sub ? `<em>${esc(q.sub)}</em>` : ""}`
     t.w = 0
-    if (q.num) { const dp = Math.max(...q.num.map((n) => (String(n).split(".")[1] || "").length)), c = { v: q.num[0] }, u = t.box.querySelector("u"); t.count = c; t.write = () => { const s = c.v.toFixed(dp); if (s !== t.shown) { t.shown = s; u.textContent = s } }; t.shown = null; t.write(); to(c, "v", q.num[1], q.dur ?? 1.8, "io") } else t.count = null
+    if (q.num) { const dp = Math.max(...q.num.map((n) => (String(n).split(".")[1] || "").length)), c = { v: q.num[0] }, u = t.box.querySelector("u"); t.count = c; t.write = () => { const s = c.v.toFixed(dp); if (s !== t.shown) { t.shown = s; u.textContent = s } }; t.shown = null; t.write(); t.most = q.num.map((n) => n.toFixed(dp)).sort((a, b) => b.length - a.length)[0]; to(c, "v", q.num[1], q.dur ?? 1.8, "io") } else t.count = t.most = null
     if (q.ring != null) { const v = t.box.querySelector(".v"); t.r = { v: q.from ?? 0 }; t.spin = () => v.setAttribute("stroke-dashoffset", (75.4 * (1 - t.r.v)).toFixed(1)); t.spin(); to(t.r, "v", q.to ?? 1, q.ring, "line") } else t.r = null
     requestAnimationFrame(() => { if (tags.get(id) === t) t.el.classList.add("on") }); if (still) t.el.classList.add("on")
     key = ""; return t
@@ -78,7 +78,7 @@ export function makeWords({ T, X, Z, root, card, to, still, clamp, narrow, now }
 
   // ---- a message on a phone, with a picture if there is one
   const noteEl = make("fh-note", "<i></i><p><small><span>Hello Smart Home</span><span>now</span></small><b></b></p><canvas></canvas>")
-  const note = (text, o = {}) => { if (!text) return noteEl.classList.remove("on"); noteEl.querySelector("b").textContent = text; noteEl.classList.toggle("pic", !!o.pic); noteEl.classList.add("on"); key = ""; return noteEl.querySelector("canvas") }
+  const note = (text, o = {}) => { key = ""; if (!text) return noteEl.classList.remove("on"); noteEl.querySelector("b").textContent = text; noteEl.classList.toggle("pic", !!o.pic); noteEl.classList.add("on"); return noteEl.querySelector("canvas") }
 
   // ---- something said out loud, typed as it is spoken
   const sayEl = make("fh-say", "<div data-all=''><span></span></div>"), sayBox = sayEl.firstChild, saySpan = sayBox.firstChild; let sayAt = null, sayLeft = false; const typed = { n: 0 }; let line = "", put = -1
@@ -94,7 +94,7 @@ export function makeWords({ T, X, Z, root, card, to, still, clamp, narrow, now }
   }
 
   // ---- put everything where it belongs, after the house is drawn
-  let key = ""
+  let key = "", lift = 0.16
   const place = () => {
     const c = card._cam, w = card._w, h = card._h
     for (const t of tags.values()) { if (t.count) t.write(); if (t.r) t.spin() }
@@ -105,12 +105,23 @@ export function makeWords({ T, X, Z, root, card, to, still, clamp, narrow, now }
     if (k === key && !sayAt) return; key = k
     const spot = (at) => { V.set(X(at[0]), at[2], Z(at[1])).project(c); return [((V.x + 1) / 2) * w, ((1 - V.y) / 2) * h] }
     const taken = [], box = (e) => [e.offsetLeft, e.offsetTop, e.offsetLeft + e.offsetWidth, e.offsetTop + e.offsetHeight]
-    if (timeEl.classList.contains("on")) taken.push(box(timeEl)); if (noteEl.classList.contains("on")) taken.push(box(noteEl)); const fixed = taken.length
+    if (timeEl.classList.contains("on")) taken.push(box(timeEl)); const msg = noteEl.classList.contains("on") ? box(noteEl) : null; if (msg) taken.push(msg)
     for (const t of tags.values()) {
-      const at = t.o.follow ? t.o.follow() : t.at, [px, py] = spot(at), q = t.o; if (!t.w) { t.w = t.box.offsetWidth; t.h = t.box.offsetHeight }
+      const at = t.o.follow ? t.o.follow() : t.at, [px, py] = spot(at), q = t.o
+      // a message that lands on top of the thing hides its label too, so no dot is left sitting on the message
+      const under = !!msg && px > msg[0] - 8 && px < msg[2] + 8 && py > msg[1] - 8 && py < msg[3] + 8; if (under !== !!t.under) { t.under = under; t.el.classList.toggle("under", under) } if (under) continue
+      // a label that counts keeps room for its longest number from the start
+      if (!t.w) { const u = t.most && t.box.querySelector("u"); if (u) u.textContent = t.most; t.w = t.box.offsetWidth; t.h = t.box.offsetHeight; if (u) u.textContent = t.shown }
       const [sx, sy] = (narrow() && q.near) || q.side || [0, -1.5]; let bx = px + sx * t.h - (sx < 0 ? t.w : sx > 0 ? 0 : t.w / 2), by = py + sy * t.h - t.h / 2
-      bx = clamp(bx, 6, w - t.w - 6); by = clamp(by, 4, h - t.h - 4)
-      taken.forEach((r, i) => { if (bx < r[2] + 5 && bx + t.w > r[0] - 5 && by < r[3] + 5 && by + t.h > r[1] - 5) by = sy > 0 || i < fixed ? r[3] + 6 : r[1] - t.h - 6 })
+      const low = h * (1 - lift) - t.h - 4; bx = clamp(bx, 6, w - t.w - 6); by = clamp(by, 4, low)
+      // where another label, the clock or a message is in the way, the nearest free place around it. The place it had last time wins, so nothing flickers
+      const free = ([, x, y]) => x >= 5 && x + t.w <= w - 5 && y >= 3 && y <= low + 1 && !taken.some((r) => x < r[2] + 5 && x + t.w > r[0] - 5 && y < r[3] + 5 && y + t.h > r[1] - 5)
+      if (free(["", bx, by])) t.way = null
+      else {
+        const xs = [["", bx]], ys = [["", by]]; taken.forEach((r, i) => { xs.push(["l" + i, r[0] - t.w - 6], ["r" + i, r[2] + 6]); ys.push(["u" + i, r[1] - t.h - 6], ["d" + i, r[3] + 6]) })
+        const far = (q) => Math.hypot(q[1] - bx, q[2] - by), ways = xs.flatMap(([a, x]) => ys.map(([c, y]) => [a + c, x, y])).filter(free).sort((a, b) => far(a) - far(b))
+        const go = ways.find((q) => q[0] === t.way) || ways[0]; if (go) { t.way = go[0]; bx = go[1]; by = go[2] }
+      }
       taken.push([bx, by, bx + t.w, by + t.h])
       t.el.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`; t.box.style.transform = `translate(${(bx - px).toFixed(1)}px,${(by - py).toFixed(1)}px)`
       const ex = clamp(px, bx + 10, bx + t.w - 10) - px, ey = clamp(py, by, by + t.h) - py, len = Math.hypot(ex, ey)
@@ -119,5 +130,5 @@ export function makeWords({ T, X, Z, root, card, to, still, clamp, narrow, now }
     if (sayAt) { const [px, py] = spot(sayAt), bw = sayBox.offsetWidth; sayEl.style.transform = `translate(${(sayLeft ? clamp(px - 6, bw + 6, w - 6) : clamp(px + 6, 6, w - bw - 6)).toFixed(1)}px,${Math.max(sayBox.offsetHeight + 4, py - 8).toFixed(1)}px)` }
   }
   const clear = () => { for (const id of [...tags.keys()]) untag(id); note(null); say(null); meter(null); kwSaid = "" }
-  return { tag, untag, note, time, say, meter, place, clear, veil: (v) => (el.style.opacity = v), room: (b, l) => { el.style.setProperty("--b", b * 100 + "%"); if (l != null) el.style.setProperty("--l", l * 100 + "%"); key = "" }, spot: (at) => { V.set(X(at[0]), at[2], Z(at[1])).project(card._cam); return [((V.x + 1) / 2) * card._w, ((1 - V.y) / 2) * card._h] } }
+  return { tag, untag, note, time, say, meter, place, clear, veil: (v) => (el.style.opacity = v), room: (b, l) => { lift = b; el.style.setProperty("--b", b * 100 + "%"); if (l != null) el.style.setProperty("--l", l * 100 + "%"); key = "" }, spot: (at) => { V.set(X(at[0]), at[2], Z(at[1])).project(card._cam); return [((V.x + 1) / 2) * card._w, ((1 - V.y) / 2) * card._h] } }
 }
