@@ -30,7 +30,7 @@ export function makeFx(kit) {
   const bloom = (L) => { const b = L.fx || makeBulb(L); if (still) return; b.f = 0; to(b, "f", 1, 0.16, "out", () => to(b, "f", 0, 0.95, "io")) }
   every(() => {
     let m = false
-    for (const n in LIGHT) if (LIGHT[n].v > 0.02 && !LIGHT[n].fx) makeBulb(LIGHT[n])
+    if (!kit.calm) for (const n in LIGHT) if (LIGHT[n].v > 0.02 && !LIGHT[n].fx) makeBulb(LIGHT[n])
     for (const b of bulbs) {
       const L = b.L, k = L.v + b.f * 3; if (k === b.was) continue; b.was = k; m = true
       const dark = 1 - sunUp() * 0.75, hi = Math.max(L.r, L.g * 0.8, L.b * 0.58, 0.01), r = L.r / hi, g = (L.g * 0.8) / hi, bl = (L.b * 0.58) / hi
@@ -147,7 +147,7 @@ export function makeFx(kit) {
   const blinds = M.wins.filter((w) => PIECE[w.key] != null).map((w) => {
     const n = { living_back_window_1: [1, 0], living_back_window_2: [1, 0], living_front_window: [-1, 0], bedroom_window_1: [-1, 0], kitchen_window: [0, -1], bathroom_window: [0, -1] }[w.key], u = [-n[1], n[0]], g = new T.Group(); g.position.set(X(w.x + n[0] * 13), 0, Z(w.y + n[1] * 13)); g.rotation.y = Math.atan2(n[0], n[1]); g.visible = false; G.add(g)
     const tex = weave.clone(); tex.needsUpdate = true; const mt = plain(0xffffff, { map: tex, side: T.DoubleSide }), sheet = put(new T.PlaneGeometry(w.w / 100 + 0.04, 1), mt, 0, 0, 0, g), bar = put(new T.BoxGeometry(w.w / 100 + 0.06, 0.045, 0.045), plain(0xffffff), 0, 0, 0.01, g)
-    return { key: w.key, w, n, u, g, sheet, bar, tex, mt, v: 0, sun: 0, top: (w.head + 4) / 100, open: OPENING[w.key] / 100, sill: Math.max(0.05, (w.sill - 4) / 100) }
+    return { key: w.key, piece: PIECE[w.key], w, n, u, g, sheet, bar, tex, mt, v: 0, sun: 0, top: (w.head + 4) / 100, open: OPENING[w.key] / 100, sill: Math.max(0.05, (w.sill - 4) / 100) }
   })
   const LEAN = 0.62, sheets = 9 // how far in the sun reaches for each metre of height, and how many layers a beam is drawn with
   for (const b of blinds) {
@@ -157,7 +157,7 @@ export function makeFx(kit) {
     const g2 = new T.PlaneGeometry(1, 1); g2.rotateX(-Math.PI / 2); b.patch = put(g2, shader({ a: b.a, c: b.c }, "uniform float a;uniform vec3 c;void main(){float e=smoothstep(0.,.07,q.x)*smoothstep(0.,.07,1.-q.x)*smoothstep(0.,.07,q.y)*smoothstep(0.,.07,1.-q.y);float bars=.8+.2*smoothstep(.02,.05,abs(fract(q.x*4.)-.5));gl_FragColor=vec4(c,a*.55*e*bars);}", { blending: T.AdditiveBlending })); b.patch.renderOrder = 4; b.beam.visible = b.patch.visible = false; b.was = ""
   }
   every(() => {
-    let m = false; const d = sunUp(), lamp = Math.max(0, ...["living_room_downlights", "living_room_lamp", "dining_room_downlights", "kitchen_pendant"].map((n) => LIGHT[n]?.v || 0))
+    let m = false; const d = sunUp(), lamp = Math.max(0, ...["living_room_downlights", "living_room_lamp", "dining_room_downlights", "kitchen_pendant"].map((n) => LIGHT[n]?.v || 0), kit.calm ? kit.lamp || 0 : 0)
     for (const b of blinds) {
       const up = wallUp(PIECE[b.key]), low = lerp(b.open, b.sill, b.v), k = [b.v.toFixed(4), b.sun.toFixed(3), up.toFixed(2), d.toFixed(2), lamp.toFixed(2)].join(); if (k === b.was) continue; b.was = k; m = true
       b.g.visible = b.v > 0.003 && up > 0.5; const len = b.top - low; b.sheet.scale.y = len; b.sheet.position.y = b.top - len / 2; b.tex.repeat.y = len / 1.6; b.tex.offset.y = -len / 1.6; b.bar.position.y = low
@@ -309,5 +309,5 @@ export function makeFx(kit) {
     if (!keep.includes("fence")) to(fence, "v", 0, dur, "io", () => (fence.dr = 0)); for (const id in eyes) to(eyes[id], "v", 0, dur)
   }
   const tick = (dt) => { tm.value += dt; live = false; for (const u of updates) if (u(dt)) live = true; return live }
-  return { G, tick, clear, bloom, sky, trail, plug, wallBits, glare, breeze, lanterns, pool, shy, floor, midOf, boxOf, air, music, wave, wash, person, walk, stand, leave, whereIs, blind, sunIn, blinds, wet, storm, leak, drum, drumDone, cold, wire, ping, props, fence, eye, people, ring: (v, d) => to(props, "ring", v, d ?? 0.25), raw }
+  return { G, tick, clear, bloom, sky, trail, plug, wallBits, glare, breeze, lanterns, pool, shy, floor, midOf, boxOf, air, music, wave, wash, person, walk, stand, leave, whereIs, blind, sunIn, blinds, wet, storm, leak, drum, drumDone, cold, wire, ping, props, fence, eye, people, ring: (v, d) => to(props, "ring", v, d ?? 0.25), raw, every, put, solid, V3 }
 }

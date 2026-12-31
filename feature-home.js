@@ -5,11 +5,15 @@
 //   feature-fx.js     things the dashboard has no drawing for: people, blinds, cool air, music, water, wires
 //   feature-plays.js  what each feature does, step by step
 // Nothing is read from the page, and nothing here talks to a real home.
+//
+// The dashboard itself uses the same stage for its bar of features (house-3d-more.js): start(card, home, { live: true, tell }).
+// There the house stays an ordinary dashboard until enter() hands it to the stage, and leave() gives it back as it was.
 import { makeWords } from "./feature-words.js"
 import { makeFx } from "./feature-fx.js"
 import { makePlays } from "./feature-plays.js"
 
-export function start(card, home) {
+export function start(card, home, opts = {}) {
+  const live = !!opts.live; let on = !live
   const T = card.T, M = card._M, X = card._lv.X, Z = card._lv.Z, root = card.shadowRoot, bk = card._bk && card._bk.shown ? card._bk : null
   const still = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u
@@ -40,13 +44,15 @@ export function start(card, home) {
 
   // ---- only the house: the clock, buttons, room labels and panels of the dashboard are not part of this picture
   const hide = () => { for (const n of root.children) if (!/^(STYLE|CANVAS)$/.test(n.tagName) && !n.classList.contains("fh")) n.style.setProperty("display", "none", "important") }
-  hide(); new MutationObserver(hide).observe(root, { childList: true })
-  card.style.background = "transparent"
-  card._lv.G.visible = false
-  for (const z of Object.values(card._z)) z.lw = z.lh = 1
+  if (!live) {
+    hide(); new MutationObserver(hide).observe(root, { childList: true })
+    card.style.background = "transparent"
+    card._lv.G.visible = false
+    for (const z of Object.values(card._z)) z.lw = z.lh = 1
+  }
   const canvas = root.querySelector("canvas")
   // the simple home stands on a wide pool of light and shadow, which reads as a grey haze on the page's dark background
-  if (!bk) card._sc.traverse((n) => { if (n.isMesh && n.position.y < -0.3) n.visible = false })
+  if (!bk && !live) card._sc.traverse((n) => { if (n.isMesh && n.position.y < -0.3) n.visible = false })
 
   // ---- lights. Each one has a strength and a colour, mixed straight into the model's baked light, so it can fade and bloom
   const LIGHT = {}
@@ -86,22 +92,28 @@ export function start(card, home) {
 
   // ---- doors and windows: the model opens and closes them by itself once told
   const state = {}, home0 = card.s.bind(card)
-  card._c = { ...card._c, openings: {} }
-  for (const k of bk ? [...Object.keys(bk.doors), ...Object.keys(bk.slides)] : Object.keys(card._doors || {})) card._c.openings[k] = "fh." + k
-  card.s = (id) => (String(id).startsWith("fh.") ? { state: state[id] ? "on" : "off", attributes: {} } : home0(id))
+  const cfg0 = card._c, stageC = { ...card._c, openings: {} }; if (!live) card._c = stageC
+  for (const k of bk ? [...Object.keys(bk.doors), ...Object.keys(bk.slides)] : Object.keys(card._doors || {})) stageC.openings[k] = "fh." + k
+  // the red line of an armed house belongs to the alarm's own scene, which draws it; at night the made-up home is armed for bed
+  const stageS = (id) => (String(id).startsWith("fh.") ? { state: state[id] ? "on" : "off", attributes: {} } : id && id === cfg0.alarm ? { state: "disarmed", attributes: {} } : home0(id)); if (!live) { card.s = stageS; card._fxSync?.() }
   const open = (k, v = 1) => { state["fh." + k] = v ? 1 : 0; alive = true; if (!bk) card._sync() }
 
   // ---- walls. The model lowers the ones between you and the room; a view can hold others up or down
   // (a wall that is down still leaves its foot, a few centimetres high, so the rooms keep their outline)
   let force = {}; const KERB = 0.05
   // (and one that is all the way up has its lower half pushed a hair into the upper one, or the join shows as a dashed line)
-  if (bk) bk.ws.forEach((w, i) => {
+  const holdWalls = () => bk.ws.forEach((w, i) => {
     const raw = { tlo: w.tlo ?? w.lo, thi: w.thi ?? w.hi }, want = (e) => { const f = force[i]; return f == null ? raw[e] : Array.isArray(f) ? f[e === "tlo" ? 0 : 1] : f }
     Object.defineProperty(w, "thi", { configurable: true, get: () => want("thi"), set: (v) => (raw.thi = v) })
     Object.defineProperty(w, "tlo", { configurable: true, get: () => { const v = want("tlo"); return v > 0.99 && want("thi") > 0.99 ? 1.004 : Math.max(v, KERB) }, set: (v) => (raw.tlo = v) })
   })
+  const freeWalls = () => { for (const w of bk.ws) for (const k of ["tlo", "thi"]) Object.defineProperty(w, k, { configurable: true, enumerable: true, writable: true, value: w[k] }); bk.wk = ""; bk.wm = 1 }
+  if (bk && !live) holdWalls()
   if (bk) { const gl = card._rn.getContext(); for (const o of bk.dyn) if (o.band === "hi") { o.mesh.onBeforeRender = () => { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-1, -2) }; o.mesh.onAfterRender = () => gl.disable(gl.POLYGON_OFFSET_FILL) } }
   const walls = (f, snap) => { force = f || {}; if (!bk) return; bk.wm = 1; if (snap) bk.ws.forEach((w) => (w.n = 1)); alive = true }
+  // the dashboard can ask for walls to stay up while somebody is working the blinds in them
+  let held = false
+  const hold = (f) => { if (!bk || on) return; if (held) freeWalls(); held = !!f; force = f || {}; if (f) holdWalls(); bk.wm = 1; alive = true }
   const wallUp = (i) => (bk ? bk.ws[i].hi : 0)
 
   // ---- the camera. A view is a box of the house to keep in frame and a direction to look from. Where to stand is worked out
@@ -121,10 +133,8 @@ export function start(card, home) {
     const px = cx * r[0] + cy * u[0] + cz * f[0], py = cy * u[1] + cz * f[1], pz = cx * r[2] + cy * u[2] + cz * f[2], k = py / cp
     o3.az = g3.az = az; o3.po = g3.po = C.po; o3.d = g3.d = k; o3.t.set(px + f[0] * k, 0, pz + f[2] * k); g3.t.copy(o3.t); card._tw = null
   }
-  card._home = () => { stand(); card._dirty = true }
-  card._select = () => {}
-  card._offset = () => { card._vt = [0, 0]; card._vc = [0, 0]; cam.clearViewOffset(); cam.updateProjectionMatrix() }
-  card._offset()
+  const hooks = { _home: () => { stand(); card._dirty = true }, _select: () => {}, _offset: () => { card._vt = [0, 0]; card._vc = [0, 0]; cam.clearViewOffset(); cam.updateProjectionMatrix() } }
+  if (!live) { Object.assign(card, hooks); card._offset() }
   const narrow = () => card._w < 620
   const near = (a, b) => { while (a - b > Math.PI) a -= 2 * Math.PI; while (b - a > Math.PI) a += 2 * Math.PI; return a }
   const pick = (v) => (narrow() && v.phone ? { ...v, ...v.phone } : v)
@@ -140,6 +150,7 @@ export function start(card, home) {
   // the picture runs out softly at its edges and under the page's words, but the labels on top of it stay whole.
   // On a phone it fills the width of the screen, so there it simply runs off the sides
   const soften = () => {
+    if (live) return // the dashboard has a sky of its own behind the house
     const side = narrow() ? 0 : 6, b = pad.b * 100, m = `linear-gradient(90deg,transparent,#000 ${side}%,#000 ${100 - side}%,transparent),linear-gradient(transparent,#000 5%,#000 ${(95 - b).toFixed(1)}%,transparent ${(108 - b).toFixed(1)}%)`
     canvas.style.webkitMaskImage = canvas.style.maskImage = side ? m : m.slice(m.indexOf("),") + 2); canvas.style.webkitMaskComposite = "source-in"; canvas.style.maskComposite = "intersect"
   }
@@ -147,24 +158,24 @@ export function start(card, home) {
 
   // on a slow phone the picture is drawn a little coarser while something moves, and sharp again as soon as it settles
   const cut0 = card._cut.bind(card); let busy = false
-  card._cut = () => { if (!bk) cut0(); if (busy) card._anim = true }
+  hooks._cut = () => { if (!bk) cut0(); if (busy) card._anim = true }; if (!live) card._cut = hooks._cut
 
   // ---- what the plays are given to work with
   const words = makeWords({ T, X, Z, root, card, to, still, clamp, narrow, now: () => clock })
   let fx = null
-  const kit = { T, M, X, Z, card, bk, to, still, clamp, lerp, EASE, LIGHT, sun, sunUp, tv, wallUp, words, narrow, now: () => clock, wake: () => (alive = true) }
+  const kit = { T, M, X, Z, card, bk, to, still, clamp, lerp, EASE, LIGHT, sun, sunUp, tv, wallUp, words, narrow, now: () => clock, wake: () => (alive = true), get calm() { return !on } }
   fx = makeFx(kit)
   const PLAYS = makePlays()
 
   // ---- playing a step: set the scene, then run its cues against the clock
   let cur = null, first = true
-  const tell = (m) => { try { window.parent.postMessage({ hsh: "show", ...m }, "*") } catch (e) {} }
+  const tell = (m) => { if (opts.tell) return opts.tell(m); try { window.parent.postMessage({ hsh: "show", ...m }, "*") } catch (e) {} }
   const scene = (st, dur, c) => { // how the house stands before anything happens
     const p = st.pre || {}, on = p.on || {}
     view(p.view, dur); to(sun, "el", p.sun ?? 42, dur * 0.8, "soft")
     for (const n in LIGHT) { const v = on[n], pc = Array.isArray(v) ? v[0] : v || 0; if (pc || LIGHT[n].v) light(n, pc, { rgb: Array.isArray(v) ? v[1] : null, dur: dur * 0.6, quiet: true }) }
     to(tv, "v", p.tv ? 1 : 0, dur * 0.6); for (const n in glow) to(glow[n], "v", 0, dur * 0.4); to(ring, "v", 0, dur * 0.4)
-    for (const k in card._c.openings) open(k, (p.open || []).includes(k))
+    for (const k in stageC.openings) open(k, (p.open || []).includes(k))
     fx.clear(dur * 0.5, p); words.clear(dur > 0 ? 0.25 : 0)
     words.time(p.time ?? null, dur > 0 ? 0.9 : 0)
     dirtyHome = true
@@ -216,7 +227,12 @@ export function start(card, home) {
     if (!busy && !alive) return
     alive = false; paint(); stand(); card._dirty = true
   }
+  const idle = () => { // the dashboard is itself: only what was left running in the house moves on
+    const now = performance.now(), dt = clamp((now - last) / 1000, 0, 0.1); last = now; clock += dt
+    const m = stepMoves(), f = fx.tick(dt); if (m || f || alive) { alive = false; card._dirty = true; if (m || f) card._anim = true }
+  }
   card._loop = () => {
+    if (!on) { if (card._ready) try { idle() } catch (e) { console.error("feature-home", e) } while (snaps.length) snaps.shift()(); return loop0() }
     if (rest && drawn > 2) { last = performance.now(); card._raf = requestAnimationFrame(() => card._loop()); return }
     try { frame() } catch (e) { console.error("feature-home", e) }
     while (snaps.length) snaps.shift()()
@@ -231,6 +247,25 @@ export function start(card, home) {
     fx.shy(true); card._rn.render(card._sc, c2); fx.shy(false); const src = card._rn.domElement, k = Math.max(w / src.width, h / src.height), dw = src.width * k, dh = src.height * k
     into.width = w; into.height = h; const x = into.getContext("2d"); fx.sky(x, w, h); x.drawImage(src, (w - dw) / 2, (h - dh) / 2, dw, dh); card._dirty = true
   })
+
+  // ---- taking the house over from the dashboard, and giving it back
+  let kept = null
+  const enter = () => {
+    if (on) return; const own = (o, k) => Object.getOwnPropertyDescriptor(o, k)
+    kept = { d: Object.fromEntries([...Object.keys(hooks), "s", "_sync"].map((k) => [k, own(card, k)])), c: card._c, flat: card._flat, G: card._lv.G.visible, st: bk ? null : { ...home.states }, lw: Object.values(card._z).map((z) => [z.lw, z.lh]) }
+    on = true; first = true; cur = null; card._flat = false; card._c = stageC; card.s = stageS; Object.assign(card, hooks); card._lv.G.visible = false; for (const z of Object.values(card._z)) z.lw = z.lh = 1
+    for (const n in LIGHT) LIGHT[n].v = 0; moving.clear(); fx.clear(0, {}); if (bk) { holdWalls(); card._sync = () => {} } // the household carries on, but the stage has the lights
+    card._fxSync?.(); card._offset(); veil.v = 1; veil.a = 0; card.classList.add("fh-on"); alive = true
+  }
+  const leave = () => {
+    if (!on || !live) return; on = false; cur = null; moving.clear(); words.clear(0); words.time(null, 0); fx.clear(0, {}); for (const n in LIGHT) LIGHT[n].v = 0; tv.v = 0; ring.v = 0
+    for (const k in glow) glow[k].v = 0; warm = new Set(); veil.v = 1; canvas.style.opacity = ""; words.veil(1); shown = -1
+    for (const k in kept.d) if (kept.d[k]) Object.defineProperty(card, k, kept.d[k]); else delete card[k]
+    card._c = kept.c; card._flat = kept.flat; card._lv.G.visible = kept.G; Object.values(card._z).forEach((z, i) => ([z.lw, z.lh] = kept.lw[i])); card.classList.remove("fh-on")
+    if (bk) freeWalls(); else Object.assign(home.states, kept.st)
+    force = {}; card._sync(); card._offset(1); card._home(true); card._tw = null; card._relight = true; card._dirty = true; kept = null
+  }
+  if (live) return { enter, leave, play, view, pad: (p) => { Object.assign(pad, p); words.room(pad.b, p.left); alive = true }, fx, kit, sun, to, snap: kit.snap, hold, PLAYS, wake: () => (alive = true), get on() { return on }, get cur() { return cur }, C, words }
 
   window.addEventListener("message", (e) => {
     const d = e.data; if (!d || d.hsh !== "show" || e.source !== window.parent) return

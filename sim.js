@@ -1,5 +1,6 @@
 // A made-up household that stands in for Home Assistant, so the dashboard can run on its own web page.
 // Nothing here talks to a real home. Two invented people, Alex and Sam, live by the clock on the visitor's device.
+import { addMore } from "./sim-more.js"
 const iso = (ms) => new Date(ms).toISOString()
 const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return ((h >>> 0) % 100000) / 100000 }
 const pick = (a) => a[Math.floor(Math.random() * a.length)]
@@ -97,6 +98,8 @@ export function createHome(cfg, push) {
     put("media_player.living_room_tv", "off", { friendly_name: "Living room TV", source: "Streaming", source_list: ["Streaming", "Live TV", "Console"], volume_level: 0.2 })
     const TODO = [{ uid: "a1", summary: "Milk", status: "needs_action" }, { uid: "a2", summary: "Coffee beans", status: "needs_action" }, { uid: "a3", summary: "Eggs", status: "completed" }]
 
+    const more = addMore({ put, set: (...a) => set(...a), S, is, now, hourOf, flush: () => flush() })
+
     // ---- the day: who is home, where the sun is, what the lights would be doing at any moment
     const ROOMS = ["living", "kitchen", "dining", "office", "bedroom"]
     const LIGHTS = { living: ["light.living_room_downlights", "light.living_room_lamp", "light.living_room_tv_light_strip"], kitchen: ["light.kitchen_downlights", "light.kitchen_pendant"], dining: ["light.dining_room_downlights"], office: ["light.office_downlights", "light.office_desk_light"], bedroom: ["light.bedroom_downlights", "light.bedroom_wall_light"], foyer: ["light.hallway_foyer_light"], hallway: ["light.hallway_entry_light"] }
@@ -167,6 +170,7 @@ export function createHome(cfg, push) {
         for (const id of list) {
             const o = S[id]; if (!o) continue
             const d = id.split(".")[0], n = id.split(".")[1], on = o.state === "on"
+            if (more.serve(d, service, id, data)) continue
             if (d === "light" || d === "switch" || d === "input_boolean") {
                 const to = service === "toggle" ? !on : service === "turn_on"
                 const a = {}
@@ -260,6 +264,7 @@ export function createHome(cfg, push) {
     const tick = () => {
         const t = now(), h = hourOf(t)
         for (const id in S) { const s = sched(id, t); if (s != null && S[id].state !== s) set(id, s) }
+        more.tick()
         // the sun, the weather and the rooms drift with the hour
         const el = Math.sin(((h - 6) / 13.4) * Math.PI) * 62, out = 19 + 7.5 * Math.max(0, Math.sin(((h - 7) / 14) * Math.PI))
         S["sun.sun"].attributes = { elevation: Math.round(el * 10) / 10, rising: h < 12.7 }
@@ -314,5 +319,5 @@ export function createHome(cfg, push) {
     // start the day where an ordinary one would be at this hour
     { const t = now(); for (const id in S) { const s = sched(id, t); if (s != null) { S[id].state = s; S[id].last_changed = iso(Date.now() - (5 + hash(id) * 50) * 60000) } }
       const h = hourOf(t); if (anyone(t) && !asleep(h) && h > 6.5 && h < 9) { S["media_player.kitchen_echo"] && (S["media_player.kitchen_echo"] = { ...S["media_player.kitchen_echo"], state: "playing", attributes: { ...S["media_player.kitchen_echo"].attributes, media_title: "Morning radio", media_artist: "Radio" } }) } }
-    return { hass, start() { tick(); return setInterval(tick, 1000) }, set, states: S }
+    return { hass, flush: () => flush(), using: more.using, start() { tick(); return setInterval(tick, 1000) }, set, states: S }
 }
