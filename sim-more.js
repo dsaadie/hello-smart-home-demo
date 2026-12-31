@@ -9,18 +9,27 @@ export const COVERS = [
   { id: "cover.kitchen_blind", name: "Kitchen", key: "kitchen_window", room: "kitchen" },
   { id: "cover.bedroom_blind", name: "Bedroom", key: "bedroom_window_1", room: "bedroom" },
   { id: "cover.bathroom_blind", name: "Bathroom", key: "bathroom_window", room: "bathroom" },
+  { id: "cover.main_bedroom_blind", name: "Main bedroom", key: "up_main_window", room: "up_main" },
+  { id: "cover.kids_room_blind", name: "Kids’ room", key: "up_kids_window", room: "up_kids" },
+  { id: "cover.study_blind", name: "Study", key: "up_study_window", room: "up_landing" },
+  { id: "cover.rumpus_blind", name: "Rumpus room", key: "up_rumpus_window", room: "up_rumpus" },
+  { id: "cover.balcony_blind", name: "Balcony door", key: "up_balcony_door", room: "up_rumpus" },
 ]
 export const PLUGS = [
   { id: "switch.tv_power_point", name: "TV and soundbar", room: "living", w: 95, idle: 8 },
   { id: "switch.lamp_power_point", name: "Floor lamp", room: "living", w: 9, idle: 0, light: "light.living_room_lamp" },
   { id: "switch.desk_power_point", name: "Desk lamp and charger", room: "office", w: 18, idle: 3 },
   { id: "switch.bedside_power_point", name: "Bedside chargers", room: "bedroom", w: 12, idle: 2 },
+  { id: "switch.study_power_point", name: "Study computer", room: "up_landing", w: 65, idle: 4 },
+  { id: "switch.rumpus_power_point", name: "Rumpus TV and console", room: "up_rumpus", w: 140, idle: 9 },
 ]
 export const ZONES = [
   { id: "switch.terrace_planters_watering", name: "Terrace planters", min: 10 },
   { id: "switch.front_garden_watering", name: "Front garden", min: 8 },
 ]
 export const FANS = [{ id: "fan.living_room", name: "Living room fan", room: "living", at: [10, 440] }, { id: "fan.bedroom", name: "Bedroom fan", room: "bedroom", at: [506, 1184] }]
+// upstairs lights that come on by themselves, and between which hours
+export const EVENINGS = { "light.landing_light": [18.4, 22.8], "light.main_bedroom_lamps": [20.8, 22.9], "light.kids_night_light": [19, 22.5], "light.rumpus_light_strip": [18.8, 21.5], "light.balcony_lights": [18.6, 22] }
 const watts = (id) => id.replace("switch.", "sensor.") + "_power"
 
 export function addMore({ put, set, S, is, now, hourOf, flush }) {
@@ -52,7 +61,7 @@ export function addMore({ put, set, S, is, now, hourOf, flush }) {
     for (const c of COVERS) { const w = want(c, h); if (S[c.id].attributes.current_position !== w) place(c.id, w) }
     set("switch.path_lights", h > 18.8 && h < 23 ? "on" : "off")
     for (const p of PLUGS) {
-      const busy = p.light ? is(p.light) : p.id.includes("tv") ? ["on", "playing"].includes(S["media_player.living_room_tv"]?.state) : p.id.includes("desk") ? is("light.office_desk_light") : h > 21 || h < 7
+      const busy = p.light ? is(p.light) : p.id.includes("tv") ? ["on", "playing"].includes(S["media_player.living_room_tv"]?.state) : p.id.includes("desk") ? is("light.office_desk_light") : p.id.includes("study") ? h > 9 && h < 16 : p.id.includes("rumpus") ? h > 16 && h < 20 : h > 21 || h < 7
       set(watts(p.id), !is(p.id) ? 0 : busy ? p.w : p.idle, null, 1)
     }
     for (const z of ZONES) if (is(z.id) && water[z.id] < Date.now()) set(z.id, "off", null, "you")

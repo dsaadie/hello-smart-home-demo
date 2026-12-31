@@ -55,6 +55,12 @@ const CSS = `
 .mo-run button:active{background:rgba(255,255,255,.12)}@media (hover:hover){.mo-run button:hover{background:rgba(255,255,255,.1)}}
 .mo-run button[aria-pressed=true]{background:#ffcf6b;color:#1b1c22}
 .mo-bar button:focus-visible,.mo-cap button:focus-visible,.pan button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.mo-all{display:none;flex:none;width:66px;margin:5px 5px 5px 0;border:0;border-radius:18px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:12px;font-weight:650;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.mo-bar.of .mo-all{display:flex}.mo-all:active{background:rgba(255,255,255,.26)}
+.mo-bar.open{flex-direction:column;width:min(430px,calc(100% - 20px));background:rgba(38,40,50,.96);border-radius:26px}
+.mo-bar.open .mo-run{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 8px 2px;overflow:visible}.mo-bar.open .mo-run button{min-width:0;width:100%;height:64px;padding:0 2px}
+.mo-bar.open .mo-all{width:auto;height:46px;margin:6px 8px 8px;flex-direction:row;font-size:14px;gap:8px}
+:host(.mo-open) .mo-cap,:host(.mo-open) .px-sc,:host(.mo-open) .dock,:host(.mo-open) .up-sw{opacity:0!important;pointer-events:none}
 .mo-cap{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:6;width:min(620px,calc(100% - 20px));box-sizing:border-box;padding:13px 14px 13px 18px;border-radius:24px;border:1px solid rgba(255,255,255,.16);background:rgba(40,42,52,.82);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);box-shadow:0 18px 50px rgba(0,0,0,.4);transition:opacity .25s,transform .3s}
 .mo-cap.hid{opacity:0;pointer-events:none;visibility:hidden;transform:translateX(-50%) translateY(16px)}
 .mo-h{display:flex;align-items:flex-start;gap:12px}.mo-h div{flex:1;min-width:0}.mo-h b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2}.mo-h p{margin:3px 0 0;font-size:14.5px;line-height:1.35;opacity:.82;min-height:1.35em}
@@ -62,7 +68,7 @@ const CSS = `
 .mo-s{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}.mo-s button{position:relative;overflow:hidden;height:36px;padding:0 13px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
 .mo-s button i{position:absolute;inset:0;background:rgba(255,207,107,.42);transform:scaleX(0);transform-origin:0 50%}.mo-s button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #ffcf6b}.mo-s button span{position:relative}
 .mo-s button.mo-use{margin-left:auto;background:#fff;color:#16171c;display:flex;align-items:center;gap:7px}
-:host(.fh-on) .top,:host(.fh-on) .dock,:host(.fh-on) .lbls,:host(.fh-on) .lv,:host(.fh-on) .lv-chips,:host(.fh-on) .lv-fl,:host(.fh-on) .lv-cam,:host(.fh-on) .lv-bar,:host(.fh-on) .px-sc,:host(.fh-on) .px-t,:host(.fh-on) .brand,:host(.fh-on) .hb-ban,:host(.fh-on) .hb-glow,:host(.fh-on) .hb-menu,:host(.fh-on) .fxn,:host(.fh-on) .fl-note,:host(.fh-on) .fl-ob,:host(.fh-on) .fl-ch,:host(.fh-on) .lv-sh{display:none!important}
+:host(.fh-on) .up-sw,:host(.fh-on) .top,:host(.fh-on) .dock,:host(.fh-on) .lbls,:host(.fh-on) .lv,:host(.fh-on) .lv-chips,:host(.fh-on) .lv-fl,:host(.fh-on) .lv-cam,:host(.fh-on) .lv-bar,:host(.fh-on) .px-sc,:host(.fh-on) .px-t,:host(.fh-on) .brand,:host(.fh-on) .hb-ban,:host(.fh-on) .hb-glow,:host(.fh-on) .hb-menu,:host(.fh-on) .fxn,:host(.fh-on) .fl-note,:host(.fh-on) .fl-ob,:host(.fh-on) .fl-ch,:host(.fh-on) .lv-sh{display:none!important}
 :host(.fh-on) canvas{pointer-events:none}
 .brand{display:none}.px-sc{bottom:88px}
 @media (max-aspect-ratio:1/1){.dock{bottom:84px}.px-sc{bottom:152px}.mo-bar{bottom:10px}.mo-cap{bottom:82px;padding:12px 11px 12px 15px}.mo-s button{padding:0 11px}.mo-h b{font-size:18px}}
@@ -124,7 +130,7 @@ const pages = {
   "@all": (c) => ({ h: c._head("Everything", ["Tap one to use it"]), b: `<div class="mo-tiles">${F.map((f) => `<button data-mo="go" data-p="${f.page}">${I(f.k, 21)}<span><b>${f.name}</b><small>${esc(status[f.k](c))}</small></span></button>`).join("")}</div>` }),
   "@blinds": (c) => {
     const ps = COVERS.map((b) => pos(c, b.id)), all = (v) => ps.every((p) => Math.abs(p - v) < 3)
-    return { h: c._head("Blinds", [status.blinds(c)]), b: card("Every blind", `<div class="mo-seg">${[["Open", 100], ["Half", 50], ["Close", 0]].map(([n, v]) => `<button class="${all(v) ? "on" : ""}" data-mo="blinds" data-v="${v}">${n}</button>`).join("")}</div>`, "blinds") + card("", COVERS.map((b) => slider(c, b)).join("")) + watch("blinds") + card("On their own", row("Open", "7:00 am") + row("Part way for the glare", "2:30 pm") + row("Close", "At dusk")) }
+    return { h: c._head("Blinds", [status.blinds(c)]), b: card("Every blind", `<div class="mo-seg">${[["Open", 100], ["Half", 50], ["Close", 0]].map(([n, v]) => `<button class="${all(v) ? "on" : ""}" data-mo="blinds" data-v="${v}">${n}</button>`).join("")}</div>`, "blinds") + [["Level 1", false], ["Level 2", true]].map(([n, u]) => [n, COVERS.filter((b) => b.room.startsWith("up_") === u)]).filter(([, l]) => l.length && (c._up || l[0].room[2] !== "_")).map(([n, l]) => card(n, l.map((b) => slider(c, b)).join(""))).join("") + watch("blinds") + card("On their own", row("Open", "7:00 am") + row("Part way for the glare", "2:30 pm") + row("Close", "At dusk")) }
   },
   "@garden": (c) => ({ h: c._head("Garden", [status.garden(c)]), b: card("Watering", ZONES.map((z) => row(z.name, on(c, z.id) ? "Watering" : z.min + " min", { icon: "drop", tg: z.id, on: on(c, z.id) })).join("") + '<div class="mo-note">It turns itself off when the time is up. Here, ten minutes takes twenty seconds.</div>', "garden") + card("", row("Skip when rain is forecast", "", { icon: "drop", tg: "switch.skip_watering_when_rain", on: on(c, "switch.skip_watering_when_rain") }) + row("Path lights", on(c, "switch.path_lights") ? "On" : "Off", { icon: "lighting", tg: "switch.path_lights", on: on(c, "switch.path_lights") })) + watch("garden") }),
   "@power": (c) => ({ h: c._head("Power points", [status.power(c), kw(PLUGS.reduce((a, p) => a + num(c, p.id.replace("switch.", "sensor.") + "_power"), 0))]), b: card("What each one is using", PLUGS.map((p) => plugRow(c, p)).join(""), "power") + `<button class="wide" data-mo="standby">${I("power", 18)}Turn off standby</button>` + watch("power") + card("", '<div class="mo-note" style="margin:0">We don’t connect plug-in heaters.</div>') }),
@@ -143,7 +149,7 @@ const pages = {
     b: card("Laundry and dishes", MACHINES.filter((m) => st(c, `sensor.${m[1]}_machine_state`)).map(([n, k]) => { const f = st(c, `sensor.${k}_estimated_finish`)?.state, left = Math.round((new Date(f) - Date.now()) / 60000); return row(n, running(c, k) ? (left > 0 ? left + " min left" : "Running") : "Off", { icon: "appliances" }) }).join(""), "appliances") + card("Fridge", row("Door", on(c, "binary_sensor.kitchen_fridge_door") ? "Open" : "Closed", { bad: on(c, "binary_sensor.kitchen_fridge_door") }) + row("Fridge", num(c, "sensor.kitchen_fridge_temperature") + "°") + row("Freezer", num(c, "sensor.kitchen_fridge_freezer_temperature") + "°") + row("Water filter used", num(c, "sensor.kitchen_fridge_water_filter_usage") + "%")) + watch("appliances") + card("", '<div class="mo-note" style="margin:0">It watches and reminds. It never switches an appliance on.</div>'),
   }),
   "@network": (c) => {
-    const up = on(c, "input_boolean.internet"), R = [["Living room", 98], ["Kitchen", 91], ["Nursery", 88], ["Bedroom", 84], ["Terrace", 72]]
+    const up = on(c, "input_boolean.internet"), R = [["Living room", 98], ["Kitchen", 91], ["Nursery", 88], ["Bedroom", 84], ["Rumpus room", 86], ["Terrace", 72]]
     return { h: c._head("Network", [status.network(c)]), b: card("", row("Internet", up ? "Connected" : "Down", { icon: "network", bad: !up, btn: `<button class="mo-btn" data-mo="call" data-s="input_boolean.toggle" data-e="input_boolean.internet">${up ? "Unplug it" : "Plug it in"}</button>` }) + row("The hub, in your home", "Running", { icon: "hub" }) + row("Smart devices, own network", "46 online") + row("Phones and laptops", "9 online")) + (up ? "" : card("", '<div class="mo-note" style="margin:0;opacity:.9">Lights, blinds, sensors and automations are all still working. Go back to the home and try them.</div>')) + card("Wi-Fi, room by room", R.map(([n, v]) => `<div class="mo-m"><div>${n}<span>${v > 85 ? "Strong" : "Good"}</span></div><i style="--v:${v}%"></i></div>`).join(""), "network") + watch("network") }
   },
   "@cams": (c) => ({ h: c._head("Cameras", [`${CAMS.length} cameras`, "Doorbell " + ago(st(c, "event.front_doorbell")?.state)]), b: `<button class="wide" data-mo="ring">${I("bell", 18)}Ring the doorbell</button>` + CAMS.map((k, i) => `<div class="mo-cam"><canvas width="640" height="360" data-cam3="${i}" role="img" aria-label="${k.name} camera"></canvas><span>${k.name}</span><em>Live</em></div>`).join("") + watch("security") }),
@@ -181,7 +187,7 @@ t._select = function (k) {
   if (was != null && k !== "@blinds") { o.az = was; this._moAz = null }
   const r = select0.call(this, k)
   if (was != null && k !== "@blinds") { let a = now; const to = this._g.az; while (a - to > Math.PI) a -= 2 * Math.PI; while (to - a > Math.PI) a += 2 * Math.PI; o.az = a; if (this._tw) this._tw.f.az = a }
-  this._mo?.face(k === "@blinds" ? "living_back_window_1" : null); return r
+  this._mo?.face(k === "@blinds" ? (this._up?.level === 2 ? "up_kids_window" : "living_back_window_1") : null); return r
 }
 const act0 = t._act
 t._act = function (e) { const b = e.target.closest?.("[data-mo]"); if (b && this._mo) { this._hap?.(); return this._mo.act(b) } return act0.call(this, e) }
@@ -196,10 +202,10 @@ t._offset = function (snap) {
 function init(c) {
   const root = c.shadowRoot, el = (cls, html = "") => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; root.appendChild(d); return d }
   const css = document.createElement("style"); css.textContent = CSS; root.appendChild(css)
-  const bar = el("mo-bar hid", `<div class="mo-run" role="toolbar" aria-label="See each feature working">${F.map((f) => `<button data-f="${f.k}" aria-pressed="false">${I(f.k, 21)}<span>${f.name}</span></button>`).join("")}</div>`), run = bar.firstChild
+  const bar = el("mo-bar hid", `<div class="mo-run" role="toolbar" aria-label="See each feature working">${F.map((f) => `<button data-f="${f.k}" aria-pressed="false">${I(f.k, 21)}<span>${f.name}</span></button>`).join("")}</div><button class="mo-all" aria-expanded="false" aria-label="Show all ${F.length} features"></button>`), run = bar.firstChild, all = bar.lastChild
   const cap = el("mo-cap hid"); cap.setAttribute("role", "status")
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, sc = root.querySelector(".px-sc")
-  let stage = null, making = null, cur = null, step = 0, dur = 0
+  let stage = null, making = null, cur = null, step = 0, dur = 0, back = 1
   const call = (s, id, data = {}) => { const [d, v] = s.split("."); c._call(d, v, { entity_id: id, ...data }); c._pkey = ""; if (c._sel) c._panel() }
 
   // ---- the stage is fetched once the detailed house is standing
@@ -222,27 +228,31 @@ function init(c) {
     room()
   }
   const room = () => { if (stage?.on) { const h = c._h || 1, top = cap.offsetTop || h - 200; stage.pad({ t: 0.09, b: Math.min(0.52, (h - top + 10) / h), l: 0.03, r: 0.03, left: 0.03 }) } }
-  const edges = () => { run.classList.toggle("l", run.scrollLeft > 6); run.classList.toggle("r", run.scrollLeft + run.clientWidth < run.scrollWidth - 6) }
+  // on a narrow screen the row runs off the edge, so a button that never moves says how many there are and lays them all out
+  const spread = (v) => { if (v === bar.classList.contains("open") && all.innerHTML) return; bar.classList.toggle("open", v); c.classList.toggle("mo-open", v); all.setAttribute("aria-expanded", v); all.setAttribute("aria-label", v ? "Close the list of features" : `Show all ${F.length} features`); all.innerHTML = v ? I("x", 19) + "<span>Close</span>" : I("grid", 21) + `<span>All ${F.length}</span>`; if (v) run.scrollLeft = 0; else mark(); edges() }
+  const edges = () => { const o = bar.classList.contains("open"); bar.classList.toggle("of", o || run.scrollWidth > (c._w || 0) - 24); if (o) return void run.classList.remove("l", "r"); run.classList.toggle("l", run.scrollLeft > 6); run.classList.toggle("r", run.scrollLeft + run.clientWidth < run.scrollWidth - 6) }
   const show = async (k, i = 0) => {
     const f = byKey[k]; if (!f) return; cur = f; step = i; dur = 0
     if (c._sel) c._select(null)
     bar.classList.remove("hid"); cap.classList.remove("hid"); mark()
     if (!stage) { caption("Getting the house ready…"); try { await make() } catch (e) { console.error("house-3d-more", e); if (cur === f) caption("That didn’t load. Check your connection and tap it again."); return } if (cur !== f) return }
-    caption(); if (!stage.on) { face(null); stage.enter() } room(); stage.play(k, step)
+    caption(); if (!stage.on) { face(null); if (c._up) { back = c._up.level; c._up.go(1, true) } stage.enter() } room(); stage.play(k, step)
   }
   const mark = () => { for (const b of run.children) { const on = !!cur && b.dataset.f === cur.k; b.setAttribute("aria-pressed", on); if (on) run.scrollTo({ left: b.offsetLeft - (run.clientWidth - b.offsetWidth) / 2, behavior: still ? "auto" : "smooth" }) } }
-  const close = () => { if (!cur) return; const k = cur.k; cur = null; cap.classList.add("hid"); mark(); if (stage?.on) stage.leave(); live(); seat(); return k }
+  const close = () => { if (!cur) return; const k = cur.k; cur = null; cap.classList.add("hid"); mark(); if (stage?.on) { stage.leave(); if (back === 2) c._up?.go(2); if (back === 2 && !c._sel) c._home(); back = 1 } live(); seat(); return k }
   const go = (p) => { if (p[0] === "#") { c._select(null); root.querySelector(p)?.click() } else c._select(p) }
-  run.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; c._hap?.(); if (cur?.k === b.dataset.f) close(); else show(b.dataset.f) })
+  run.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; c._hap?.(); spread(false); if (cur?.k === b.dataset.f) close(); else show(b.dataset.f) })
+  all.addEventListener("click", () => { c._hap?.(); spread(!bar.classList.contains("open")) })
+  root.addEventListener("pointerdown", (e) => { if (bar.classList.contains("open") && !bar.contains(e.target)) spread(false) }, true)
   run.addEventListener("scroll", edges, { passive: true })
   run.addEventListener("wheel", (e) => { if (!e.deltaX && run.scrollWidth > run.clientWidth) { run.scrollLeft += e.deltaY; e.preventDefault() } }, { passive: false })
   cap.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return; c._hap?.()
     if (b.dataset.i) { step = +b.dataset.i; dur = 0; caption(); if (stage?.on) stage.play(cur.k, step) } else if (b.dataset.c === "x") close(); else { const p = cur.page; close(); go(p) }
   })
-  window.addEventListener("keydown", (e) => { if (e.key === "Escape" && cur) close() })
+  window.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (bar.classList.contains("open")) { spread(false); all.focus() } else if (cur) close() })
   // the bar is there whenever the scenes are: not over a page, a menu or the replay
-  const seat = () => { if (!cur) bar.classList.toggle("hid", !!c._sel || c._rpT != null || !!root.querySelector(".hb-ov:not(.hid)") || c.classList.contains("fl-amb") || c.classList.contains("lv-x")) }
+  const seat = () => { const away = !!c._sel || c._rpT != null || !!root.querySelector(".hb-ov:not(.hid)") || c.classList.contains("fl-amb") || c.classList.contains("lv-x"); c._up?.seat(away || !!cur); if (away) spread(false); if (!cur) bar.classList.toggle("hid", away) }
   const mo = new MutationObserver(seat); if (sc) mo.observe(sc, { attributes: true, attributeFilter: ["class"] }); mo.observe(c, { attributes: true, attributeFilter: ["class"] })
   new ResizeObserver(() => { edges(); room() }).observe(c)
 
@@ -253,6 +263,7 @@ function init(c) {
     fx.every((dt) => { let m = false; for (const k in fan) { const q = fan[k]; q.g.visible = q.v > 0.02 && !stage.on; if (q.g.visible) { q.g.scale.setScalar(Math.min(1, q.v * 4)); if (!still) { q.g.rotation.y -= dt * q.v * 9; m = true } } } return m })
   }
   const live = () => {
+    if (c._up) for (const b of COVERS) if (c._up.has(b.key)) c._up.blind(b.key, 1 - pos(c, b.id) / 100)
     if (!stage || stage.on) return; const { fx, to, sun } = stage, sky = c._bk?.sky
     sun.el = sky === "day" ? 40 : sky === "night" ? -14 : st(c, "sun.sun")?.attributes.elevation ?? 40
     stage.kit.lamp = Math.max(0, ...["living_room_downlights", "living_room_lamp", "dining_room_downlights", "kitchen_downlights"].map((n) => (on(c, "light." + n) ? 0.7 : 0)))
@@ -267,10 +278,11 @@ function init(c) {
   // on the blinds page the house turns to the window being worked, and keeps that wall standing
   let facing = null
   const face = (key) => {
-    if (!stage || stage.on || c._flat) return; const b = key && stage.fx.blinds.find((x) => x.key === key), side = b ? b.n.join() : null
+    const u = c._up, mine = u?.has(key); if (u) { if (mine) u.go(2); else if (key) u.go(1); u.hold(mine ? u.beside(mine) : null) }
+    if (!stage || stage.on || c._flat) return; const b = mine ? { n: mine.n } : key && stage.fx.blinds.find((x) => x.key === key), side = b ? b.n.join() : null
     if (side === facing) return; facing = side; if (b) c._moAz ??= c._o.az
-    if (!b) return stage.hold(null)
-    stage.hold(Object.fromEntries(stage.fx.blinds.filter((x) => x.n.join() === side).map((x) => [x.piece, 1])))
+    if (!b || mine) stage.hold(null); if (!b) return
+    if (!mine) stage.hold(Object.fromEntries(stage.fx.blinds.filter((x) => x.n.join() === side).map((x) => [x.piece, 1])))
     const lean = 0.45, az = Math.atan2(b.n[0], b.n[1]) - lean * (b.n[0] ? 1 : -1) * (b.n[0] || 1), g = c._g; g.az = az; while (g.az - c._o.az > Math.PI) g.az -= 2 * Math.PI; while (c._o.az - g.az > Math.PI) g.az += 2 * Math.PI; c._dirty = true
   }
 
@@ -306,13 +318,13 @@ function init(c) {
     if (k === "room") { const s = c._moRooms, all = speakers(c).map((x) => x[0]); if (d.r === "*") { const full = all.every((r) => s.has(r)); s.clear(); (full ? ["living"] : all).forEach((r) => s.add(r)) } else if (s.has(d.r)) s.delete(d.r); else s.add(d.r); const now = speakers(c).find((x) => on(c, x[2])); if (now) play(st(c, now[2]).attributes.media_title, [...s]); return redraw() }
   }
   const pan = root.querySelector(".pan")
-  pan.addEventListener("input", (e) => { const i = e.target; if (i.type !== "range") return; c._moDrag = 1; i.style.setProperty("--v", i.value + "%"); i.previousElementSibling.lastChild.textContent = i.dataset.cover ? posText(+i.value) : i.value + "%"; if (i.dataset.cover) { const b = stage?.fx.blinds.find((x) => x.key === COVERS.find((k) => k.id === i.dataset.cover).key); if (b) { face(b.key); stage.to(b, "v", 1 - i.value / 100, 0.25); stage.wake() } } })
+  pan.addEventListener("input", (e) => { const i = e.target; if (i.type !== "range") return; c._moDrag = 1; i.style.setProperty("--v", i.value + "%"); i.previousElementSibling.lastChild.textContent = i.dataset.cover ? posText(+i.value) : i.value + "%"; if (i.dataset.cover) { const k0 = COVERS.find((k) => k.id === i.dataset.cover).key, b = stage?.fx.blinds.find((x) => x.key === k0); if (c._up?.has(k0)) { face(k0); c._up.blind(k0, 1 - i.value / 100, 1) } else if (b) { face(b.key); stage.to(b, "v", 1 - i.value / 100, 0.25); stage.wake() } } })
   pan.addEventListener("change", (e) => { const i = e.target; if (i.type !== "range") return; c._moDrag = 0; if (i.dataset.cover) call("cover.set_cover_position", i.dataset.cover, { position: +i.value }); else call("media_player.volume_set", i.dataset.vol, { volume_level: i.value / 100 }) })
 
   ;(c._menuX ||= []).unshift({ first: true, icon: P.grid, label: "Everything in this home", fn: () => c._select("@all") })
   root.querySelector(".px-r .blk")?.addEventListener("click", (e) => { e.stopImmediatePropagation(); c._select("@energy") }, true)
   c._mo = { act, face, film, live, seat, show, close, get stage() { return stage } }
-  c._offset(1); seat(); edges(); setTimeout(edges, 600)
+  spread(false); c._offset(1); seat(); edges(); setTimeout(edges, 600)
   const want = new URLSearchParams(location.search).get("feature"); if (want && byKey[want]) show(want)
   else if (window.requestIdleCallback) requestIdleCallback(() => make().catch(() => {}), { timeout: 4000 }); else setTimeout(() => make().catch(() => {}), 2500)
 }

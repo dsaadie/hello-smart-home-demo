@@ -17,7 +17,7 @@ import "./house-3d.js"
 import { createHome } from "./sim.js"
 const cfg = await (await fetch("./config.json")).json()
 // the same add-ons, in the same order, as the dashboard they were copied from
-for (const f of ["fx", "hub", "plus", "bake", "live", "flow", "more"]) await import("./house-3d-" + f + ".js")
+for (const f of ["fx", "hub", "plus", "bake", "live", "flow", "upstairs", "more"]) await import("./house-3d-" + f + ".js")
 const el = document.createElement("house-3d")
 const home = createHome(cfg, (h) => { el.hass = h })
 el.demoHome = home

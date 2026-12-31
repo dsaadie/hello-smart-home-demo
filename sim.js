@@ -1,6 +1,6 @@
 // A made-up household that stands in for Home Assistant, so the dashboard can run on its own web page.
 // Nothing here talks to a real home. Two invented people, Alex and Sam, live by the clock on the visitor's device.
-import { addMore } from "./sim-more.js"
+import { addMore, EVENINGS } from "./sim-more.js"
 const iso = (ms) => new Date(ms).toISOString()
 const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return ((h >>> 0) % 100000) / 100000 }
 const pick = (a) => a[Math.floor(Math.random() * a.length)]
@@ -74,7 +74,7 @@ export function createHome(cfg, push) {
         if (d === "light") put(id, "off", { friendly_name: nice(id), brightness: 204, supported_color_modes: /strip|desk|porch|wall_light|lamp/.test(n) ? ["hs"] : /foyer|entry|flood|spot|side|front_and_back/.test(n) ? ["onoff"] : ["brightness"], ...( /strip/.test(n) ? { rgb_color: [255, 70, 180] } : /desk/.test(n) ? { rgb_color: [110, 130, 255] } : /porch|wall_light|lamp/.test(n) ? { rgb_color: [255, 190, 120] } : {}) })
         else if (d === "binary_sensor") put(id, "off", { friendly_name: nice(id), device_class: /fridge.*door|_door$/.test(n) ? "door" : /window/.test(n) ? "window" : /presence/.test(n) ? "occupancy" : /motion/.test(n) ? "motion" : /leak/.test(n) ? "moisture" : undefined })
         else if (d === "sensor") { const [v, a] = sensor(n); put(id, v, { friendly_name: nice(id), ...a }) }
-        else if (d === "switch" || d === "input_boolean") put(id, /aircon_(living|dining)/.test(n) ? "on" : "off", { friendly_name: nice(id) })
+        else if (d === "switch" || d === "input_boolean") put(id, /aircon_(living|dining|rumpus)/.test(n) ? "on" : "off", { friendly_name: nice(id) })
         else if (d === "person") put(id, "home", { friendly_name: nice(id), user_id: "u_" + n }, 3 * 3600e3)
         else if (d === "input_datetime") put(id, day(/bins/.test(n) ? 3 : /aircon/.test(n) ? 71 : /washer_filter/.test(n) ? 22 : /drum/.test(n) ? 9 : /dryer/.test(n) ? 40 : 18), { has_date: true })
         else if (d === "input_number") put(id, "10", { min: 0, max: 60 })
@@ -129,6 +129,7 @@ export function createHome(cfg, push) {
         if (id === "alarm_control_panel.alarmo") return !anyone(t) ? "armed_away" : asleep(h) ? "armed_night" : "disarmed"
         if (id === "light.outside_porch_wall_lights") return h >= 18 || h < 5 ? "on" : "off"
         if (id.startsWith("light.outside")) return "off"
+        if (EVENINGS[id]) return anyone(t) && h >= EVENINGS[id][0] && h < EVENINGS[id][1] ? "on" : "off"
         if (id.startsWith("light.")) {
             if (!anyone(t) || asleep(h) || !dark(h)) return "off"
             const room = Object.keys(LIGHTS).find((k) => LIGHTS[k].indexOf(id) >= 0), here = roomAt(t)
