@@ -108,22 +108,26 @@ t._lights = function () {
 }
 
 const CSS = `
-.up-sw{position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:3px;padding:5px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:rgba(46,48,58,.62);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);transition:opacity .25s,visibility 0s}
+.up-sw{position:absolute;right:12px;top:62px;z-index:6;display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(46,48,58,.5);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);transition:opacity .25s,visibility 0s}
 .up-sw.hid{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
-.up-sw button{height:46px;min-width:104px;padding:0 15px 0 11px;border:0;border-radius:17px;background:transparent;color:rgba(255,255,255,.84);font:inherit;font-size:14px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:9px;cursor:pointer;transition:background .2s,color .2s}
-.up-sw button[aria-pressed=true]{background:#fff;color:#16171c}
-@media (hover:hover){.up-sw button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.1)}}
+.up-sw button{position:relative;height:32px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.72);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.up-sw button::after{content:"";position:absolute;inset:-7px 0}
+.up-sw button[aria-pressed=true]{background:rgba(255,255,255,.2);color:#fff}
+@media (hover:hover){.up-sw button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.08)}}
 .up-sw button:focus-visible{outline:2px solid #ffcf6b;outline-offset:2px}
-@media (max-aspect-ratio:1/1){.up-sw{left:50%;top:auto;bottom:197px;transform:translateX(-50%);flex-direction:row-reverse;border-radius:20px;padding:4px}.up-sw button{height:42px;border-radius:16px}}
-@media (max-width:480px) and (max-height:620px){.up-sw{bottom:150px}}
+@media (max-width:400px){.up-sw{right:8px}}
+.bk-say{top:110px}
+@media (max-aspect-ratio:1/1){.hb-ban,.px-t{top:110px}.px-t.low{top:162px}.fxn{top:112px}}
+@media (max-width:480px){.lv-chips{max-width:calc(100% - 190px)}}
+@media (max-width:380px){.lv-chips{top:110px;max-width:calc(100% - 28px)}}
+@media (min-aspect-ratio:1/1) and (max-height:480px){.up-sw{right:80px}.dock button{height:40px}}
 .lbl.up2{display:none}:host(.up-2) .lbl{display:none}:host(.up-2) .lbl.up2{display:flex}
 :host(.up-2) .lv,:host(.up-2) .lv-chips,:host(.up-2) .lv-p{display:none!important}`
-const ICON = (n) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500 20.500 8 12 12.500 3.500 8z" ${n === 2 ? 'fill="currentColor"' : 'opacity=".45"'}/><path d="M3.500 14.500 12 19l8.500-4.500L12 10z" ${n === 1 ? 'fill="currentColor"' : 'opacity=".45"'}/></svg>`
 
 function attach(c, m) {
   const sr = c.shadowRoot, css = document.createElement("style"); css.textContent = CSS; sr.appendChild(css)
   const sw = document.createElement("div"); sw.className = "up-sw hid"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Which level to show")
-  sw.innerHTML = [2, 1].map((n) => `<button data-l="${n}" aria-pressed="${n === 1}">${ICON(n)}Level ${n}</button>`).join(""); sr.appendChild(sw)
+  sw.innerHTML = [1, 2].map((n) => `<button data-l="${n}" aria-pressed="${n === 1}">Level ${n}</button>`).join(""); sr.appendChild(sw)
   const bk = c._bk, up = { level: 1, k: 0, m, force: null }, sunk = new WeakMap(), geos = new Set(m.floors.map((f) => f.geometry)); let from = 0, t0 = 0, dur = 0, count = -1, wk = "", moving = true, held = false
   c._floors.push(...m.floors); for (const z of m.zones) for (const l of z.L || []) bk.keys.add(l[0])
   for (const r of ROOMS) { const z = c._z[r.id]; if (z?.cfg.zone) z.cfg.climate = z.cfg.zone } // after the live add-on has looked, so it draws no vent downstairs for it

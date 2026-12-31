@@ -70,10 +70,9 @@ const CSS = `
 .mo-s button.mo-use{margin-left:auto;background:#fff;color:#16171c;display:flex;align-items:center;gap:7px}
 :host(.fh-on) .up-sw,:host(.fh-on) .top,:host(.fh-on) .dock,:host(.fh-on) .lbls,:host(.fh-on) .lv,:host(.fh-on) .lv-chips,:host(.fh-on) .lv-fl,:host(.fh-on) .lv-cam,:host(.fh-on) .lv-bar,:host(.fh-on) .px-sc,:host(.fh-on) .px-t,:host(.fh-on) .brand,:host(.fh-on) .hb-ban,:host(.fh-on) .hb-glow,:host(.fh-on) .hb-menu,:host(.fh-on) .fxn,:host(.fh-on) .fl-note,:host(.fh-on) .fl-ob,:host(.fh-on) .fl-ch,:host(.fh-on) .lv-sh{display:none!important}
 :host(.fh-on) canvas{pointer-events:none}
-.brand{display:none}.px-sc{bottom:88px}
-@media (max-aspect-ratio:1/1){.dock{bottom:84px}.px-sc{bottom:152px}.mo-bar{bottom:10px}.mo-cap{bottom:82px;padding:12px 11px 12px 15px}.mo-s button{padding:0 11px}.mo-h b{font-size:18px}}
+.brand,.px-sc{display:none}
+@media (max-aspect-ratio:1/1){.dock{bottom:84px}.mo-bar{bottom:10px}.mo-cap{bottom:82px;padding:12px 11px 12px 15px}.mo-s button{padding:0 11px}.mo-h b{font-size:18px}}
 @media (max-width:480px){.mo-cap .mo-use{margin-left:0!important}}
-@media (max-width:480px) and (max-height:620px){.px-sc{display:none}}
 .mo-seg{display:flex;gap:7px;margin-top:11px}.mo-seg button,.mo-btn{flex:1;height:42px;border-radius:13px;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:13.5px;font-weight:650;cursor:pointer}.mo-seg button.on,.mo-btn.on{background:#fff;color:#16171c}.mo-seg button:active,.mo-btn:active{background:rgba(255,255,255,.3)}
 .mo-btn{flex:none;padding:0 14px;height:36px;font-size:13px}.mo-btn.arm{background:#ffcf6b;color:#1b1c22}
 .mo-sl{padding:10px 0 12px}.mo-sl+.mo-sl{border-top:1px solid rgba(255,255,255,.08)}.mo-sl>div{display:flex;justify-content:space-between;font-size:14px;font-weight:500}.mo-sl>div span{opacity:.72;font-size:13px}
@@ -191,11 +190,11 @@ t._select = function (k) {
 }
 const act0 = t._act
 t._act = function (e) { const b = e.target.closest?.("[data-mo]"); if (b && this._mo) { this._hap?.(); return this._mo.act(b) } return act0.call(this, e) }
-// the bar takes a strip along the bottom, so the house stands a little higher
+// on a wide screen the bar takes a strip along the bottom, so the house stands a little higher; on a phone the level switch takes one along the top
 const offset0 = t._offset
 t._offset = function (snap) {
   offset0.call(this, snap); if (this._sel || !this._mo) return
-  const lift = this._h > this._w ? 0.035 * this._h : 0.075 * this._h, k = this._vc[1] === this._vt[1]
+  const lift = this._h > this._w ? -0.02 * this._h : 0.075 * this._h, k = this._vc[1] === this._vt[1]
   this._vt[1] += lift; if (snap || k) { this._vc[1] += lift; this._cam.setViewOffset(this._w, this._h, this._vc[0], this._vc[1], this._w, this._h); this._cam.updateProjectionMatrix() }
 }
 
