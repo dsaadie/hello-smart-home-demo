@@ -1,0 +1,130 @@
+ery room\u2019s temperature is on one screen.",list:["Runs to a schedule, or to who\u2019s home","Pauses when a window is left open","Reverse-cycle aircon and ceiling fans"],steps:[["On your way","The house is 22\xB0 before you walk in."],["Bedtime","The bedroom is cool before you get in."],["Window","Open a window and the aircon waits."],["All out","Last one out, and the aircon stops."]]},{k:"voice",name:"Voice control",tier:0,head:"Just say it.",text:"Say \u201Cmovie night\u201D and the lights dim and the screen comes on. Use a private assistant that stays inside your home, or an Alexa or Google speaker.",list:["Lights, scenes, blinds and aircon by voice","Your switches and the app work without it"],note:"Alexa and Google need the internet, so they\u2019re an optional extra we confirm in writing.",steps:[["Lights","Say it, and the lights dim."],["Blinds","Close the blinds without getting up."],["Goodnight","Two words, and the whole home goes dark."]]},{k:"appliances",name:"Appliances",tier:0,head:"Know when the washing\u2019s done.",text:"The washer, dryer, dishwasher and fridge report in. You get a message when a cycle finishes, and the time left is on the same screen as everything else.",list:["A message when the washing or the dishes are done","A reminder when the fridge door is left open"],note:"It watches and reminds. It never switches an appliance on.",steps:[["Washing","When it\u2019s done, your phone tells you."],["Dishes","Dishes done, and you didn\u2019t have to check."],["Fridge door","Open for two minutes? You get a nudge."]]},{k:"sensors",name:"Sensors",tier:0,note:"Motion and leak sensors are in every package. Presence, door and window sensors come with Standard.",head:"The house notices, so you don\u2019t have to.",text:"Lights come on as you walk in and stay on while the room is in use. Door and window sensors show what\u2019s open, and a leak sensor by the washing machine sends an alert to your phone.",list:["Motion, presence, door, window and leak","Small and wireless, with no new cabling"],steps:[["Walk in","The lights come on ahead of you."],["Reading","On while you read, off when you leave."],["Left open","Rain coming, and the door is still open."],["Leak","Water on the floor? Your phone tells you."]]},{k:"blinds",name:"Blinds",tier:1,head:"Blinds that follow the sun.",text:"Open with your alarm, close against the afternoon glare, shut at dusk. One button does every blind in the home, or the time of day does it for you. Motorised blinds and curtains both work.",list:["One tap for every blind","Cooler rooms on hot afternoons","Privacy at night without a lap of the house"],steps:[["Morning","They open with your alarm."],["Glare","Down just enough to see the screen."],["Dusk","Every blind closes itself at dusk."]]},{k:"audio",name:"Audio",tier:1,head:"Music in every room.",text:"Play one playlist through the whole home, or something different in each room. Start it in the kitchen and take it with you to the lounge.",list:["Speakers grouped room by room","Part of your scenes: dinner, a film, the morning"],steps:[["Kitchen","Morning radio where you\u2019re cooking."],["Follow you","Walk to the lounge and it comes along."],["Whole home","One playlist, every room in time."]]},{k:"replay",name:"Replay",tier:1,head:"Rewind the last 24 hours.",text:"Scrub back through the day and see what happened: which lights were on, when a door opened, when everyone got home. Good for the \u201Cdid I leave it on?\u201D moments.",list:["Every light, door and sensor, minute by minute","Kept on the hub in your home"],steps:[["6:30 am","First one up. Kitchen lights on."],["8:20 am","Everyone left. The alarm went on."],["5:40 pm","First one home, through the front door."],["8:25 pm","Movie night in the lounge."],["10:30 pm","Everything off, alarm on."]]},{k:"energy",name:"Energy",tier:2,head:"See where your power goes.",text:"What the home is using right now, and what each big appliance adds to the bill. Solar and battery sit on the same screen, so you can run the dishwasher while the sun is paying for it.",list:["Live use, room by room","Costs by day, week and month","Solar, battery and grid, if you have them"],steps:[["Right now","1.4 kW, and exactly what\u2019s using it."],["11 pm","Down to 140 W, and most is the fridge."]]},{k:"power",name:"Power points",tier:2,head:"Power points that report in.",text:"Smart power points show what each thing plugged into them is drawing, and switch standby off overnight. Lamps and the TV join your Goodnight scene.",list:["See what each one is using","Standby off for the TV and chargers"],note:"We don\u2019t connect plug-in heaters.",steps:[["In use","Each one shows what it\u2019s using."],["Standby off","At 11 pm the TV\u2019s standby is cut."]]},{k:"garden",name:"Garden",tier:2,head:"Watering that checks the forecast.",text:"Watering runs before sunrise and skips itself when rain is on the way. Path and garden lights come on at sunset and go off when you\u2019re in bed.",list:["Zones for lawn, garden beds and pots","Skips a day when rain is forecast"],steps:[["Before sunrise","Ten minutes of water, then it stops."],["Rain","Rain on the way, so today is skipped."],["Sunset","Terrace lights on as it gets dark."]]},{k:"security",name:"Security",tier:2,head:"See who\u2019s at the door.",text:"The cameras, doorbell and alarm share one screen. Arm it as you leave, get a picture on your phone when someone\u2019s at the door, and check any camera from wherever you are.",list:["Cameras and doorbell in the one app","Arm and disarm from your phone","Alerts with a picture"],steps:[["Doorbell","See who it is, wherever you are."],["Arm","Doors and windows checked, alarm on."],["Cameras","Someone out the back. You see who."]]},{k:"network",name:"Network",tier:2,head:"A network your home can rely on.",text:"We check your Wi-Fi room by room, fix the spots where it drops out, and put the smart devices on a network of their own, so everything answers the first time.",list:["Coverage checked in every room","A separate network for smart devices","The hub keeps things running if the internet drops"],steps:[["Weak spots","We find the weak room and fix it."],["Devices","A network just for the smart devices."],["Internet down","The home carries on without it."]]}]});var co={};St(co,{run:()=>No});function No(){let e=d=>document.querySelector(d),t=d=>[...document.querySelectorAll(d)],n=matchMedia("(prefers-reduced-motion: reduce)").matches,r=d=>new Promise(N=>setTimeout(N,d)),a=d=>ke.img[d],o=(d,N)=>{let B=new Image;return B.src=a(N),B.alt="",B.className="tabflat",d.replaceWith(B),{show:R=>B.src=R,turn(){},front(){},enter(){},use(){},ready:Promise.resolve(),flat:B}},s=(d,N)=>{try{return d()}catch(B){return console.warn("3D is not available:",B.message),N()}},i=e(".hero"),h=e("#tab"),l=e("#live"),f=e("#demo"),g=e("#tryme"),p=e("#done"),M=e("#full"),w=1040,D=650,F=()=>innerWidth<900,j=d=>[d[4]*d[8]-d[5]*d[7],d[2]*d[7]-d[1]*d[8],d[1]*d[5]-d[2]*d[4],d[5]*d[6]-d[3]*d[8],d[0]*d[8]-d[2]*d[6],d[2]*d[3]-d[0]*d[5],d[3]*d[7]-d[4]*d[6],d[1]*d[6]-d[0]*d[7],d[0]*d[4]-d[1]*d[3]],q=(d,N)=>{let B=[];for(let R=0;R<3;R++)for(let ye=0;ye<3;ye++)B[3*R+ye]=d[3*R]*N[ye]+d[3*R+1]*N[3+ye]+d[3*R+2]*N[6+ye];return B},b=d=>{let N=[d[0][0],d[1][0],d[2][0],d[0][1],d[1][1],d[2][1],1,1,1],B=j(N),R=[B[0]*d[3][0]+B[1]*d[3][1]+B[2],B[3]*d[3][0]+B[4]*d[3][1]+B[5],B[6]*d[3][0]+B[7]*d[3][1]+B[8]];return q(N,[R[0],0,0,0,R[1],0,0,0,R[2]])},O=(d,N,B)=>{let R=q(b(B),j(b([[0,0],[d,0],[0,N],[d,N]]))).map((ye,re,Re)=>ye/Re[8]);return`matrix3d(${[R[0],R[3],0,R[6],R[1],R[4],0,R[7],0,0,1,0,R[2],R[5],0,1].map(ye=>+ye.toFixed(8)).join(",")})`},Y=!1,$=!1,te,X=!0,I=new Promise(d=>te=d),x=()=>{$||($=!0,f.src=f.dataset.src)};addEventListener("message",async d=>{if(!(d.source!==f.contentWindow||!d.data||d.data.hsh!=="home")){for(let N=0;N<30;N++){let B=null;try{B=!!f.contentWindow.demo?.el?._ready}catch{}if(B||B===null&&N>6)break;await r(150)}l.classList.add("on"),te()}});let S=(d,N)=>{l.style.transform=O(w,D,d),l.classList.toggle("face",N&&!F());let B=Math.atan2(d[1][1]-d[0][1],d[1][0]-d[0][0]);g.style.transform=`translate(${((d[0][0]+d[1][0])/2).toFixed(1)}px,${((d[0][1]+d[1][1])/2).toFixed(1)}px) rotate(${B.toFixed(4)}rad) translate(-50%,-100%) translateY(-22px)`,g.classList.toggle("off",!N)},P=d=>{Y=d,i.classList.toggle("using",d),k.use(d),p.hidden=!d,d?(x(),scrollY>4&&scrollTo({top:0,behavior:n?"auto":"smooth"}),p.focus({preventScroll:!0})):document.activeElement===p&&g.focus({preventScroll:!0})},u=d=>{d&&f.parentElement!==M&&(M.appendChild(f),$=!1),d&&x(),M.hidden=!d,document.documentElement.classList.toggle("ob-wait",d),(d?e("#fullclose"):g).focus({preventScroll:!0})},E=()=>F()||!X?u(!0):P(!Y),k=s(()=>Ot(h,{src:a("home"),share:.37,sharePhone:.86,tall:.5,lift:.015,liftPhone:.15,yaw:-.3,roll:-.075,dust:260,intro:!0,wait:!0,tap:E,frame:S}),()=>(X=!1,l.remove(),i.classList.add("no3d"),o(h,"home")));k.flat&&k.flat.addEventListener("click",E),h.addEventListener("keydown",d=>{(d.key==="Enter"||d.key===" ")&&(d.preventDefault(),E())}),g.addEventListener("click",E),p.addEventListener("click",()=>P(!1)),e("#fullclose").addEventListener("click",()=>u(!1)),addEventListener("keydown",d=>{d.key==="Escape"&&(Y&&P(!1),M.hidden||u(!1))}),addEventListener("scroll",()=>{Y&&scrollY>innerHeight*.4&&P(!1)},{passive:!0}),X&&new IntersectionObserver(d=>{f.parentElement===l&&(l.style.display=d[0].isIntersecting?"":"none")}).observe(i);let W=d=>e("#load").style.setProperty("--p",d),H=X&&!F();H&&x(),W(.2);let he=(document.fonts?.ready||Promise.resolve()).then(()=>W(.45));Promise.race([Promise.all([he,k.ready.then(()=>W(.7)).catch(()=>{}),H?I:0,r(600)]),r(7500)]).then(async()=>{W(1),await r(n?0:280),ke.reveal(),k.enter()});let K=e("#house"),oe=e("#show"),se=e("#poster"),ae=e("#cap"),ue=e("#capsay"),je=e("#chaps"),Me=e("#hush"),C=e(".tell"),J=t(".shelf button"),ie=(()=>{try{let d=document.createElement("canvas");return!!(d.getContext("webgl2")||d.getContext("webgl"))}catch{return!1}})(),Te=!1,m=!1,Q=!1,y=0,L=0,z=d=>{if(Te)try{oe.contentWindow.postMessage({hsh:"show",...d},"*")}catch{}},U=()=>{ae.classList.remove("run"),z({play:[Xe[y].k,L]})},ee=()=>{let d=!m||Q||document.hidden;ae.classList.toggle("hold",d),z({rest:d})},ne=[.3723,.0763,.8652,.6582],ge=()=>{let d=K.clientWidth,N=K.clientHeight;if(!d||!N)return;let B=d<620,R={t:B?.04:.05,r:.03,b:Math.min(.42,(ae.offsetHeight+(B?4:10))/N),l:.03},ye=parseFloat(getComputedStyle(ae).left)/d;z({pad:R,left:ye});let re=se.naturalWidth,Re=se.naturalHeight;if(!re)return;let Mt=Math.min((1-R.l-R.r)*d/((ne[2]-ne[0])*re),(1-R.t-R.b)*N/((ne[3]-ne[1])*Re));se.style.width=re*Mt+"px",se.style.transform=`translate(${((1+R.l-R.r)/2*d-(ne[0]+ne[2])/2*re*Mt).toFixed(1)}px,${((1+R.t-R.b)/2*N-(ne[1]+ne[3])/2*Re*Mt).toFixed(1)}px)`,se.parentElement.style.setProperty("--b",R.b*100+"%")},Pe=(d,N)=>{let B=Xe[y],R=B.steps.length;L=(d%R+R)%R,ue.setAttribute("aria-live",N?"polite":"off"),ue.textContent=B.steps[L][1],n||(ue.classList.remove("in"),ue.offsetWidth,ue.classList.add("in")),[...je.children].forEach((ye,re)=>{ye.className=re<L?"past":re===L?"now":"",re===L?ye.firstElementChild.setAttribute("aria-current","step"):ye.firstElementChild.removeAttribute("aria-current")}),N&&Q&&We(!1),U()},We=d=>{Q=d,ae.classList.toggle("paused",d),Me.setAttribute("aria-label",d?"Play":"Pause"),ee()};if(Me.addEventListener("click",()=>We(!Q)),addEventListener("message",d=>{let N=d.data;if(d.source!==oe.contentWindow||!N||N.hsh!=="show")return;let B=R=>R&&R[0]===Xe[y].k&&R[1]===L;N.ready&&(Te=!0,ge(),U(),ee()),N.drawn&&K.classList.add("up"),B(N.step)&&(ae.style.setProperty("--dur",N.dur+"s"),ae.classList.add("run")),B(N.end)&&!n&&!Q&&Pe(L+1)}),document.addEventListener("visibilitychange",ee),ie){let d=()=>new IntersectionObserver((B,R)=>{B[0].isIntersecting&&(oe.src=oe.dataset.src,R.disconnect(),setTimeout(()=>{Te||K.classList.add("late")},3e4))},{rootMargin:"80% 0px"}).observe(K),N=ke.root;if(N.classList.contains("in"))d();else{let B=new MutationObserver(()=>{N.classList.contains("in")&&(B.disconnect(),setTimeout(d,1400))});B.observe(N,{attributes:!0,attributeFilter:["class"]})}}else K.classList.add("flat"),oe.hidden=!0;(n||!ie)&&(Me.hidden=!0),new ResizeObserver(ge).observe(K),new ResizeObserver(ge).observe(ae),se.addEventListener("load",ge);let G=()=>matchMedia("(max-width:899px)").matches,Le=e(".tellmore"),be=190,$e=()=>{let d=C.querySelector("h3");if(C.classList.toggle("long",d.offsetHeight>1.6*parseFloat(getComputedStyle(d).lineHeight)),C.classList.remove("tight"),C.style.removeProperty("--lines"),C.classList.contains("open")||matchMedia("(max-width:760px)").matches)return;let N=C.getBoundingClientRect().top,B=G()?be:K.getBoundingClientRect().bottom-N,R=()=>Math.max(...[...C.children].filter(re=>re!==Le&&re.offsetHeight).map(re=>re.getBoundingClientRect().bottom))-N;if(R()<=B)return;C.classList.add("tight");let ye=R()-B;if(ye>0){let re=C.querySelector(".tell-text");C.style.setProperty("--lines",Math.max(2,Math.floor((re.offsetHeight-ye)/parseFloat(getComputedStyle(re).lineHeight))))}},Ze=d=>{C.classList.toggle("open",d),Le.setAttribute("aria-expanded",d),Le.textContent=d?"Less":"More",$e()},Se=K.closest(".feat"),lt=()=>Se.style.scrollMarginTop=Math.round(Se.getBoundingClientRect().top-K.getBoundingClientRect().top-(G()?18:2))+"px";{let d=new ResizeObserver(()=>{$e(),lt()});[K,e(".feat-top"),C.querySelector("h3")].forEach(N=>d.observe(N)),document.fonts?.ready.then($e)}Le.addEventListener("click",()=>Ze(!C.classList.contains("open")));let _e=(d,N)=>{let B=Xe[d],R=d===y?0:d>y==Math.abs(d-y)<=Xe.length/2?1:-1;if(y=d,!n&&!N&&(C.style.setProperty("--from",R*26+"px"),C.classList.remove("swap"),C.offsetWidth,C.classList.add("swap")),!N&&G()){let re=K.getBoundingClientRect(),Re=e(".shelfwrap").getBoundingClientRect();(Re.bottom-re.top<=innerHeight-60?re.top<56||Re.bottom>innerHeight+4:Math.min(re.bottom,innerHeight)-Math.max(re.top,60)<re.height*.6)&&scrollTo({top:scrollY+re.top-66,behavior:n?"auto":"smooth"})}let ye=C.querySelector("h3");e("#tier").textContent=Bt[B.tier],ye.textContent=B.head,C.querySelector(".tell-text").textContent=B.text,C.querySelector(".tell-list").innerHTML=B.list.map(re=>`<li>${re}</li>`).join(""),C.querySelector(".tell-note").textContent=B.note||"",Ze(!1),je.innerHTML=B.steps.map(re=>`<li><button type="button"><i></i>${re[0]}</button></li>`).join(""),[...je.children].forEach((re,Re)=>re.firstElementChild.addEventListener("click",()=>Pe(Re,!0))),J.forEach((re,Re)=>re.setAttribute("aria-pressed",d===Re)),e(".count").textContent=`${d+1} of ${Xe.length}`,Pe(0,!N)};new IntersectionObserver(d=>{m=d[d.length-1].isIntersecting,ee()},{threshold:.12}).observe(K);let ot=e("#shelf3d"),Je=Xe.length,ut=t(".grp").map((d,N)=>{d.textContent=Bt[N];let B=Xe.map((R,ye)=>R.tier===N?ye:-1).filter(R=>R>=0);return{el:d,from:B[0],to:B[B.length-1]}}),Ke=s(()=>io(ot,J,_e,ut),()=>{let d=0,N=(B,R)=>{d=(B+Je)%Je,_e(d,R)};return e(".shelfwrap").classList.add("flat"),J.forEach((B,R)=>B.onclick=()=>N(R)),N(0,!0),{next:()=>N(d+1),prev:()=>N(d-1)}});t(".arrows button").forEach((d,N)=>d.addEventListener("click",N?Ke.next:Ke.prev));{let d=null;K.style.touchAction="pan-y",K.addEventListener("touchstart",N=>d=[N.touches[0].clientX,N.touches[0].clientY],{passive:!0}),K.addEventListener("touchend",N=>{if(!d)return;let B=N.changedTouches[0].clientX-d[0],R=N.changedTouches[0].clientY-d[1];d=null,Math.abs(B)>50&&Math.abs(B)>Math.abs(R)*1.6&&(B<0?Ke.next:Ke.prev)()},{passive:!0})}{let d=e(".pick"),N=nt(d),B=R=>N.to(d.querySelector(":checked").closest("label"),R);B(!0),d.addEventListener("change",()=>B())}let fe=e("#tab2"),et=s(()=>Ot(fe,{src:a("ember"),share:.74,sharePhone:.8,tall:.62,lift:.03,liftPhone:.03,yaw:.26,roll:.05,dust:140}),()=>o(fe,"ember")),ve="https://dsaadie.github.io/hello-smart-home-demo/";t(".pick input").forEach(d=>d.addEventListener("change",()=>{let N=d.parentElement.querySelector("b").textContent;et.front(),et.show(a(d.value)),e("#try").textContent=`Try ${N} live`,e("#try").href=d.value==="home"?ve:ve+d.value+"/"}))}var uo=Ce(()=>{so();lo();ho();dt();gt()});gt();function rn(e,t){return t.lost?Promise.resolve().then(()=>(Wt(),Ut)).then(n=>n.lost(e)):(Object.assign(ke,t),ke.root=e,(async()=>{let n=await Promise.resolve().then(()=>(oo(),to));if(n.page(),n.auto(),!globalThis.__OB_THREE)try{globalThis.__OB_THREE=await import(ke.three)}catch(a){console.warn("3D library did not load:",a&&a.message)}(await Promise.resolve().then(()=>(uo(),co))).run()})())}const mount = rn;
+
+return mount
+})()
+
+// anywhere but the live site and Framer's preview (the canvas, thumbnails, exports) the page is shown still, with nothing fixed over it
+const onCanvas = () => { try { return Framer.RenderTarget.current() !== Framer.RenderTarget.preview } catch (e) { return false } }
+// counts a tap on a button in Framer's own visitor numbers, where the plan and the page allow it
+function useTap() { let t = null; try { t = Framer.useTracking ? Framer.useTracking() : null } catch (e) {} return (id) => { try { if (t) t(id) } catch (e) {} try { (window.__obTaps = window.__obTaps || []).push(id) } catch (e) {} } }
+
+// Where the visitor came from: a campaign tag on the link, or the site that sent them. Kept for the visit.
+export function noteSource() {
+    const W = window, KEY = "hsh-source"
+    if (W.__hssrc) return W.__hssrc
+    try { const s = sessionStorage.getItem(KEY); if (s) return (W.__hssrc = s) } catch (e) {}
+    const clean = (t) => (t || "").replace(/[^\w .\-]/g, "").trim().slice(0, 40)
+    const word = (t) => { const k = t.toLowerCase(); return /^ig$|instagram/.test(k) ? "Instagram" : /^fb$|facebook/.test(k) ? "Facebook" : /tiktok/.test(k) ? "TikTok" : /^google$|(^|\.)google\./.test(k) ? "Google" : t.replace(/^www\./, "") }
+    let out = ""
+    try {
+        const q = new URLSearchParams(location.search), src = clean(q.get("utm_source")), camp = clean(q.get("utm_campaign"))
+        if (src) out = word(src) + (camp ? ", " + camp : "")
+        else if (document.referrer) { const h = new URL(document.referrer).hostname; if (h && h !== location.hostname) out = word(h) }
+    } catch (e) {}
+    W.__hssrc = out || "direct or unknown"
+    try { sessionStorage.setItem(KEY, W.__hssrc) } catch (e) {}
+    return W.__hssrc
+}
+
+// The booking form is a Framer form. Two fields in it are hidden and filled here: what the visitor picked, and where they came from.
+const picked = { pack: "", mine: [] }
+const setField = (form, name, value) => {
+    let h = form.querySelector('input[name="' + name + '"]')
+    if (!h) { h = document.createElement("input"); h.type = "hidden"; h.name = name; form.appendChild(h) }
+    if (h.value === value) return
+    const d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")
+    if (d && d.set) d.set.call(h, value); else h.value = value
+    h.dispatchEvent(new Event("input", { bubbles: true })); h.dispatchEvent(new Event("change", { bubbles: true }))
+}
+export function syncForm() {
+    const form = document.querySelector("#book form")
+    if (!form) return
+    const parts = []
+    if (picked.pack) parts.push(picked.pack + " package")
+    if (picked.mine.length) parts.push(picked.mine.join(", "))
+    setField(form, "Wishlist", parts.join(". "))
+    setField(form, "Source", noteSource())
+}
+
+function Part(props) { return <div className={"ob " + (props.kind || "ob-part")} style={{ width: "100%", ...(props.style || {}) }} dangerouslySetInnerHTML={{ __html: props.html }} /> }
+
+/**
+ * The whole home page above the booking section: loading screen, top bar, first screen, features, ideas, looks, packages, questions.
+ * @framerSupportedLayoutWidth any-prefer-fixed
+ * @framerSupportedLayoutHeight auto
+ */
+export function OrbitHome(props) {
+    const ref = useRef(null), tap = useTap()
+    useEffect(() => {
+        const root = ref.current
+        if (!root) return
+        if (onCanvas()) { root.classList.add("in"); return }
+        const click = (e) => { const a = e.target && e.target.closest ? e.target.closest("[data-tap]") : null; if (a) tap(a.getAttribute("data-tap")) }
+        document.addEventListener("click", click, true)
+        const year = String(new Date().getFullYear()); document.querySelectorAll(".ob .year").forEach((e) => (e.textContent = year))
+        const timers = [setTimeout(syncForm, 400), setTimeout(syncForm, 2500)]
+        if (!root.__ob) {
+            root.__ob = 1
+            root.classList.add("js"); document.documentElement.classList.add("ob-wait")
+            mount(root, { img: IMG, three: THREE_URL, onMine: (m) => { picked.mine = m.slice(); syncForm() }, onPack: (p) => { picked.pack = p; syncForm() } })
+                .catch((e) => { console.warn("The page's scripts stopped:", e); root.classList.add("in"); document.documentElement.classList.remove("ob-wait") })
+        }
+        return () => { document.removeEventListener("click", click, true); timers.forEach(clearTimeout); document.documentElement.classList.remove("ob-wait") }
+    }, [])
+    return (
+        <div ref={ref} className={"ob ob-home" + (onCanvas() ? " in ob-still" : "")} style={{ width: "100%", ...(props && props.style) }}>
+            <style dangerouslySetInnerHTML={{ __html: CSS }} />
+            <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: HOME }} />
+        </div>
+    )
+}
+
+/**
+ * Booking section, left side: the heading and the four steps.
+ * @framerSupportedLayoutWidth any-prefer-fixed
+ * @framerSupportedLayoutHeight auto
+ */
+export function OrbitBookSteps(props) { return <Part html={STEPS} style={props.style} /> }
+
+/**
+ * Booking card, above the form: what the visitor picked, the heading and the "Pick a time" button.
+ * @framerSupportedLayoutWidth any-prefer-fixed
+ * @framerSupportedLayoutHeight auto
+ */
+export function OrbitBookTop(props) { return <Part html={'<div class="bookcard">' + TOP + "</div>"} style={props.style} /> }
+
+/**
+ * Booking card, under the form: phone and WhatsApp.
+ * @framerSupportedLayoutWidth any-prefer-fixed
+ * @framerSupportedLayoutHeight auto
+ */
+export function OrbitBookFoot(props) { return <Part html={FOOT} style={props.style} /> }
+
+/**
+ * Foot of the page.
+ * @framerSupportedLayoutWidth any-prefer-fixed
+ * @framerSupportedLayoutHeight auto
+ */
+export function OrbitFooter(props) { return <Part html={END} kind="ob-foot" style={props.style} /> }
+
+/**
+ * The page for an address that doesn't exist. It carries its own styles, because the home page's part isn't there.
+ * @framerSupportedLayoutWidth any-prefer-fixed
+ * @framerSupportedLayoutHeight auto
+ */
+export function OrbitLost(props) {
+    const ref = useRef(null)
+    useEffect(() => {
+        const root = ref.current
+        if (!root || root.__ob) return
+        root.__ob = 1
+        if (onCanvas()) { root.querySelector(".lost").style.setProperty("--l", 1); return }
+        mount(root, { lost: true }).catch(() => root.querySelector(".lost").style.setProperty("--l", 1))
+    }, [])
+    return (
+        <div ref={ref} className="ob ob-lost" style={{ width: "100%", ...(props && props.style) }}>
+            <style dangerouslySetInnerHTML={{ __html: CSS }} />
+            <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: FONTS + LOST }} />
+        </div>
+    )
+}

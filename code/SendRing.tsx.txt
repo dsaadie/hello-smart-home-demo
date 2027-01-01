@@ -1,0 +1,34 @@
+// The ring beside the words on the "Call me back" button. It turns while the enquiry is being sent and closes into a tick only
+// when Framer says the enquiry has gone. In Framer it sits inside the button component "Call me back button", before the label,
+// (the button's own gap is 0, the ring brings its space with it) with State set for each of the button's own variants: Default "idle", Loading "sending", Success "sent", Error "idle".
+import * as React from "react"
+import { addPropertyControls, ControlType } from "framer"
+
+const CSS = `
+.hsh-ring{display:block;flex:none;width:0;height:22px;opacity:0;overflow:visible;transition:width .2s,opacity .15s}
+.hsh-ring[data-s=sending],.hsh-ring[data-s=sent]{width:30px;opacity:1}
+.hsh-ring svg{display:block;width:22px;height:22px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hsh-ring g{transform-origin:11px 11px;animation:hsh-turn .8s linear infinite paused}.hsh-ring[data-s=sending] g{animation-play-state:running}
+.hsh-ring circle{stroke-dasharray:38 100;transition:stroke-dasharray .22s ease-out}.hsh-ring[data-s=sent] circle{stroke-dasharray:100 100}
+.hsh-ring path{stroke-dasharray:100;stroke-dashoffset:100;opacity:0;transition:none}.hsh-ring[data-s=sent] path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .24s ease-out .16s,opacity .01s linear .16s}
+@keyframes hsh-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.hsh-ring,.hsh-ring *{animation:none!important;transition:none!important}}
+`
+
+/**
+ * @framerSupportedLayoutWidth auto
+ * @framerSupportedLayoutHeight auto
+ */
+export default function SendRing({ state = "idle", color = "rgb(252, 248, 242)" }: { state?: "idle" | "sending" | "sent"; color?: string }) {
+    return (
+        <span className="hsh-ring" data-s={state} aria-hidden="true" style={{ color }}>
+            <style>{CSS}</style>
+            <svg viewBox="0 0 22 22"><g><circle cx="11" cy="11" r="9.5" pathLength={100} /></g><path d="M6.8 11.4l2.9 2.9 5.6-6" pathLength={100} /></svg>
+        </span>
+    )
+}
+
+addPropertyControls(SendRing, {
+    state: { type: ControlType.Enum, title: "State", options: ["idle", "sending", "sent"], defaultValue: "idle" },
+    color: { type: ControlType.Color, title: "Color", defaultValue: "rgb(252, 248, 242)" },
+})
